@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tutti i dinosauri, uno per uno</title>
+<meta name="description" content="Tutti i generi di dinosauri conosciuti su un’unica linea del tempo, dal Triassico all’estinzione, con schede, mappe e dimensioni.">
+<meta name="theme-color" content="#0f1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1211'/%3E%3Ccircle cx='10' cy='20' r='4' fill='%23dd4b32'/%3E%3Ccircle cx='18' cy='12' r='4' fill='%23bf9320'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ece6d9'/%3E%3C/svg%3E">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<a class="salta" href="#strati">Vai al catalogo</a>
+
+<header class="testata">
+  <a class="marchio" href="../Atlanti/index.html" title="Scegli fra dinosauri e storia">Tutti i dinosauri</a>
+  <nav aria-label="Sezioni">
+    <a href="#atlante">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Nomi perduti</a><a href="../Storia/index.html">Storia →</a><a href="../Invenzioni/index.html">Invenzioni →</a>
+  </nav>
+  <div class="cerca" role="search">
+    <input id="cerca" type="search" placeholder="Cerca un dinosauro" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="esiti" aria-label="Cerca un dinosauro">
+    <ul id="esiti" role="listbox" aria-label="Risultati" hidden></ul>
+  </div>
+</header>
+
+<main>
+<section id="palco" class="palco" aria-label="Atlante dei dinosauri">
+  <div class="scena">
+    <canvas id="tela" tabindex="0" role="application" aria-label="Atlante interattivo: ogni punto è un genere di dinosauro. Frecce per spostarti nel tempo, Invio per aprire la scheda."></canvas>
+    <div class="apertura">
+      <h1>Tutti i dinosauri, <span>uno per uno</span></h1>
+      <p><b class="n-tot"></b> generi, 180 milioni di anni. Ogni punto è un dinosauro: scorri e andrà al suo posto nel tempo.</p>
+    </div>
+    <p class="forma" aria-live="off"></p>
+    <div class="comandi">
+      <div class="viste" role="group" aria-label="Disponi i dinosauri per">
+        <button data-vista="tempo" aria-pressed="true">Tempo</button><button data-vista="mappa" aria-pressed="false">Luogo</button><button data-vista="misura" aria-pressed="false">Lunghezza</button><button data-vista="scoperta" aria-pressed="false">Scoperta</button>
+      </div>
+      <div class="gruppi" data-gruppi role="group" aria-label="Mostra solo questi gruppi"></div>
+      <div class="zoom" role="group" aria-label="Ingrandimento">
+        <button data-zoom="-1" aria-label="Riduci">−</button><button data-zoom="1" aria-label="Ingrandisci">+</button>
+      </div>
+    </div>
+    <div class="lume" id="lume" aria-hidden="true"></div>
+  </div>
+  <div id="atlante" class="ancora"></div>
+</section>
+
+<section id="strati" class="strati" aria-labelledby="t-strati">
+  <div class="intro">
+    <h2 id="t-strati">Scendi negli strati</h2>
+    <p>Dal più antico al più recente, piano geologico dopo piano. I nomi sono larghi quanto l’animale era lungo: stretti i più piccoli, larghissimi i giganti.</p>
+  </div>
+  <div class="filtri" id="filtri">
+    <div class="gruppi" data-gruppi role="group" aria-label="Gruppi"></div>
+    <div class="scelte">
+      <label>Periodo<select id="f-periodo"><option value="">Tutti</option><option value="T">Triassico</option><option value="G">Giurassico</option><option value="C">Cretaceo</option></select></label>
+      <label>Dieta<select id="f-dieta"><option value="">Tutte</option><option value="e">Erbivori</option><option value="c">Carnivori</option><option value="o">Onnivori</option><option value="p">Mangiatori di pesce</option><option value="i">Insettivori</option></select></label>
+      <label>Continente<select id="f-continente"><option value="">Tutti</option></select></label>
+      <button id="f-clade" class="clade" hidden></button>
+      <p id="conto" role="status"></p>
+      <button id="azzera" hidden>Azzera filtri</button>
+    </div>
+  </div>
+  <div class="colonne">
+    <aside class="sonda" aria-label="Piani geologici">
+      <p class="ma"><b id="ma">247</b><span>milioni di anni fa</span></p>
+      <nav id="colonna" aria-label="Vai al piano geologico"></nav>
+    </aside>
+    <div id="piani"></div>
+  </div>
+</section>
+
+<section id="fine" class="fine" aria-labelledby="t-fine">
+  <canvas id="tela-fine" aria-hidden="true"></canvas>
+  <div>
+    <h2 id="t-fine">Poi, 66 milioni di anni fa, il buio</h2>
+    <p>Un asteroide largo circa dieci chilometri colpisce lo Yucatán. In poco tempo scompaiono tutti i dinosauri che hai visto fin qui.</p>
+    <p class="resta">Tranne una linea: gli uccelli.</p>
+  </div>
+</section>
+
+<section id="perduti" class="perduti" aria-labelledby="t-perduti">
+  <div class="intro">
+    <h2 id="t-perduti">I nomi perduti</h2>
+    <p><b id="n-perduti"></b> nomi che un tempo indicavano un dinosauro e oggi non più: doppioni, annunci mai pubblicati, coccodrilli, tartarughe e perfino un pezzo di legno.</p>
+  </div>
+  <div class="motivi" id="motivi" role="group" aria-label="Motivo"></div>
+  <ul id="lista-perduti"></ul>
+  <button id="altri-perduti" class="altri"></button>
+</section>
+</main>
+
+<footer class="piede">
+  <p style="margin:0 0 40px"><a href="../Storia/index.html">Vai all’atlante della storia</a> · <a href="../Invenzioni/index.html">Vai all’atlante delle invenzioni</a></p>
+  <h2>Da dove vengono i dati</h2>
+  <p>L’elenco segue la <a href="https://en.wikipedia.org/wiki/List_of_dinosaur_genera">lista dei generi di dinosauri</a> di Wikipedia, che esclude gli uccelli. Età, misure e classificazione vengono dalle singole voci; luoghi, formazioni e conteggi dei fossili dal <a href="https://paleobiodb.org">Paleobiology Database</a> (CC BY 4.0). I testi provengono da Wikipedia in italiano (CC BY-SA 4.0) o, dove mancano, sono composti dai dati. Raccolta del 28 dicembre 2026.</p>
+  <p>Età e dimensioni sono stime e cambiano con le nuove scoperte: a volte il testo di una scheda riporta valori più vecchi di quelli nei dati. Le sagome mostrano il gruppo, non il singolo genere. Nell’atlante ogni punto sta in una posizione qualsiasi dentro l’intervallo di età del suo dinosauro.</p>
+  <details><summary>Autori delle sagome</summary><p id="crediti-sagome"></p></details>
+  <p>Le immagini vengono da Wikimedia Commons, ridimensionate e convertite in WebP; autore e licenza di ognuna sono indicati nella scheda. Mappa: Natural Earth. Carattere: Archivo.</p>
+</footer>
+
+<dialog id="scheda" aria-labelledby="s-nome"><div class="s-corpo" id="s-corpo"></div></dialog>
+<noscript><p style="padding:2rem">Per vedere l’atlante serve JavaScript.</p></noscript>
+<script src="dati/generi.js"></script>
+<script src="dati/forme.js"></script>
+<script src="js/base.js"></script>
+<script src="js/atlante.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/scheda.js"></script>
+<script src="js/fine.js"></script>
+<script src="dati/testi.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quaranta secoli, un fatto alla volta</title>
+<meta name="description" content="Migliaia di eventi storici su un’unica linea del tempo, dal 2000 a.C. a oggi, con schede, mappe e durate.">
+<meta name="theme-color" content="#0f1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1211'/%3E%3Ccircle cx='10' cy='20' r='4' fill='%23dd4b32'/%3E%3Ccircle cx='18' cy='12' r='4' fill='%23bf9320'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ece6d9'/%3E%3C/svg%3E">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<a class="salta" href="#strati">Vai al catalogo</a>
+
+<header class="testata">
+  <a class="marchio" href="../Atlanti/index.html" title="Scegli un altro atlante">Quaranta secoli</a>
+  <nav aria-label="Sezioni">
+    <a href="#atlante">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Mai successo</a><a href="#fonti">Dove cercare</a><a href="../Invenzioni/index.html">Invenzioni →</a><a href="../Dinosauri/index.html">Dinosauri →</a>
+  </nav>
+  <div class="cerca" role="search">
+    <input id="cerca" type="search" placeholder="Cerca un evento o un anno" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="esiti" aria-label="Cerca un evento o un anno">
+    <ul id="esiti" role="listbox" aria-label="Risultati" hidden></ul>
+  </div>
+</header>
+
+<main>
+<section id="palco" class="palco" aria-label="Atlante degli eventi">
+  <div class="scena">
+    <canvas id="tela" tabindex="0" role="application" aria-label="Atlante interattivo: ogni punto è un evento storico. Frecce per spostarti nel tempo, Invio per aprire la scheda."></canvas>
+    <div class="apertura">
+      <h1>Quaranta secoli, <span>un fatto alla volta</span></h1>
+      <p><b class="n-tot"></b> eventi, dal 2000 avanti Cristo a oggi. Ogni punto è un evento: scorri e andrà al suo posto nel tempo.</p>
+    </div>
+    <p class="forma" aria-live="off"></p>
+    <div class="ere-capo" id="ere-capo"></div>
+    <div class="ere" id="ere" role="group" aria-label="Apri una sola epoca"></div>
+    <div class="comandi">
+      <div class="viste" role="group" aria-label="Disponi gli eventi per">
+        <button data-vista="tempo" aria-pressed="true">Tempo</button><button data-vista="mappa" aria-pressed="false">Luogo</button><button data-vista="durata" aria-pressed="false">Durata</button><button data-vista="giorno" aria-pressed="false">Giorno</button>
+      </div>
+      <div class="gruppi" data-gruppi role="group" aria-label="Mostra solo questi gruppi"></div>
+      <div class="zoom" role="group" aria-label="Ingrandimento">
+        <button data-zoom="-1" aria-label="Riduci">−</button><button data-zoom="1" aria-label="Ingrandisci">+</button>
+      </div>
+    </div>
+    <div class="lume" id="lume" aria-hidden="true"></div>
+  </div>
+  <div id="atlante" class="ancora"></div>
+</section>
+
+<section id="strati" class="strati" aria-labelledby="t-strati">
+  <div class="intro">
+    <h2 id="t-strati">Attraversa le epoche</h2>
+    <p>Dal più antico al più recente, un’epoca dopo l’altra. I nomi sono larghi quanto l’evento è durato: stretti i fatti di un giorno, larghissimi quelli di secoli.</p>
+  </div>
+  <div class="filtri" id="filtri">
+    <div class="gruppi" data-gruppi role="group" aria-label="Gruppi"></div>
+    <div class="scelte">
+      <label>Epoca<select id="f-periodo"><option value="">Tutte</option></select></label>
+      <label>Tipo<select id="f-tipo"><option value="">Tutti</option></select></label>
+      <label>Continente<select id="f-continente"><option value="">Tutti</option></select></label>
+      <button id="f-parte" class="clade" hidden></button>
+      <p id="conto" role="status"></p>
+      <button id="azzera" hidden>Azzera filtri</button>
+    </div>
+  </div>
+  <div class="colonne">
+    <aside class="sonda" aria-label="Epoche">
+      <p class="ma"><b id="ma">2000</b><span id="era">avanti Cristo</span></p>
+      <nav id="colonna" aria-label="Vai all’epoca"></nav>
+    </aside>
+    <div id="piani"></div>
+  </div>
+</section>
+
+<section id="fine" class="fine" aria-labelledby="t-fine">
+  <canvas id="tela-fine" aria-hidden="true"></canvas>
+  <div>
+    <h2 id="t-fine">Quaranta secoli in otto secondi</h2>
+    <p class="orologio" aria-hidden="true"><b id="fine-anno">2000 a.C.</b><span><span id="fine-num">0</span> eventi</span></p>
+    <p class="resta">Metà degli eventi di questo atlante è successa dopo il <span id="meta"></span>: gli ultimi <span id="fine-ist"></span> secondi. Il passato non era più vuoto. Ne sappiamo solo di meno.</p>
+    <button id="rifai">Rivedi dall’inizio</button>
+  </div>
+</section>
+
+<section id="perduti" class="perduti" aria-labelledby="t-perduti">
+  <div class="intro">
+    <h2 id="t-perduti">La storia che non è successa</h2>
+    <p><b id="n-perduti"></b> episodi che quasi tutti hanno sentito raccontare: leggende antiche, invenzioni dei secoli dopo, falsi smascherati e frasi mai pronunciate.</p>
+  </div>
+  <div class="motivi" id="motivi" role="group" aria-label="Motivo"></div>
+  <ul id="lista-perduti"></ul>
+</section>
+<section id="fonti" class="perduti fonti" aria-labelledby="t-fonti">
+  <div class="intro">
+    <h2 id="t-fonti">Dove cercare ancora</h2>
+    <p>Documentari, cinegiornali, enciclopedie e cataloghi per andare oltre questo atlante. Quasi tutti sono gratuiti; alcuni chiedono la registrazione.</p>
+  </div>
+  <div id="lista-fonti"></div>
+</section>
+</main>
+
+<footer class="piede">
+  <p style="margin:0 0 40px"><a href="../Invenzioni/index.html">Vai all’atlante delle invenzioni</a> · <a href="../Dinosauri/index.html">Vai all’atlante dei dinosauri</a></p>
+  <h2>Da dove vengono i dati</h2>
+  <p>Nessun elenco può contenere tutta la storia. Il nucleo sono gli eventi che hanno una data su <a href="https://www.wikidata.org">Wikidata</a> (CC0), una voce su Wikipedia in italiano e un’eco in molte lingue, più quasi novecento snodi scelti a mano: invenzioni, opere, fondazioni, scoperte. A questi si aggiungono <b id="n-archivi"></b> eventi presi da archivi specializzati: battaglie dallo <a href="https://doi.org/10.7910/DVN/6ZFC0V">Historical Conflict Event Dataset</a> (Harvard Dataverse, CC0), terremoti, eruzioni e maremoti dai <a href="https://www.ngdc.noaa.gov/hazard/">cataloghi del NOAA</a>, grandi eruzioni dal <a href="https://volcano.si.edu">Global Volcanism Program</a> dello Smithsonian, premi dal <a href="https://www.nobelprize.org">sito dei Nobel</a>, voli con equipaggio da <a href="https://thespacedevs.com">Launch Library</a>. I testi sono estratti dall’introduzione delle voci di <a href="https://it.wikipedia.org">Wikipedia in italiano</a> (CC BY-SA 4.0). Le schede degli altri archivi hanno solo i dati essenziali e il collegamento alla fonte. Raccolta del 29 dicembre 2026.</p>
+  <p>I collegamenti a enciclopedie e archivi vengono dagli identificativi di Wikidata, i podcast dai cataloghi pubblici della BBC, i filmati da Internet Archive, Wikimedia Commons e YouTube. I video di YouTube sono di chi li ha pubblicati e possono sparire. Dove non c’è una pagina dedicata, la scheda propone ricerche già pronte.</p>
+  <p>Questa scelta ha un’inclinazione: Wikipedia racconta meglio l’Europa, le guerre e gli ultimi due secoli. Dove ci sono pochi punti spesso mancano i documenti o chi ne scriva, non gli eventi.</p>
+  <p>Molte date antiche sono approssimative e le fonti possono discordare; quelle precedenti al 15 ottobre 1582 seguono il calendario giuliano. Sull’asse del tempo la scala si allarga verso il presente. Quando il luogo esatto non è noto, il punto sta al centro del paese di oggi.</p>
+  <p>Le immagini vengono da Wikimedia Commons, ridimensionate e convertite in WebP; autore e licenza sono indicati in ogni scheda. Sagome: <a href="https://game-icons.net">game-icons.net</a>, di Delapouite, Lorc e altri (CC BY 3.0). Mappa: Natural Earth. Carattere: Archivo.</p>
+</footer>
+
+<dialog id="scheda" aria-labelledby="s-nome"><div class="s-corpo" id="s-corpo"></div></dialog>
+<noscript><p style="padding:2rem">Per vedere l’atlante serve JavaScript.</p></noscript>
+<script src="dati/eventi.js"></script>
+<script src="dati/forme.js"></script>
+<script src="dati/leggende.js"></script>
+<script src="dati/fonti.js"></script>
+<script src="js/base.js"></script>
+<script src="js/atlante.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/scheda.js"></script>
+<script src="js/fine.js"></script>
+<script src="dati/testi.js" defer></script>
+<script src="dati/link.js" defer></script>
+</body>
+</html>

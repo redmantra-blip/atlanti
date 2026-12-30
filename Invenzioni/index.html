@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Da dove vengono le cose</title>
+<meta name="description" content="Più di mille invenzioni su un’unica linea del tempo, dalla prima scheggia di pietra a oggi: chi, quando, dove e da che cosa sono nate.">
+<meta name="theme-color" content="#0f1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1211'/%3E%3Ccircle cx='10' cy='20' r='4' fill='%23dd4b32'/%3E%3Ccircle cx='18' cy='12' r='4' fill='%23bf9320'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ece6d9'/%3E%3C/svg%3E">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<a class="salta" href="#strati">Vai al catalogo</a>
+
+<header class="testata">
+  <a class="marchio" href="../Atlanti/index.html" title="Scegli un altro atlante">Invenzioni</a>
+  <nav aria-label="Sezioni">
+    <a href="#atlante">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Chi l’ha inventato?</a><a href="#fonti">Dove cercare</a><a href="../Storia/index.html">Storia →</a><a href="../Dinosauri/index.html">Dinosauri →</a>
+  </nav>
+  <div class="cerca" role="search">
+    <input id="cerca" type="search" placeholder="Cerca un’invenzione" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="esiti" aria-label="Cerca un’invenzione, un inventore o un anno">
+    <ul id="esiti" role="listbox" aria-label="Risultati" hidden></ul>
+  </div>
+</header>
+
+<main>
+<section id="palco" class="palco" aria-label="Atlante delle invenzioni">
+  <div class="scena">
+    <canvas id="tela" tabindex="0" role="application" aria-label="Atlante interattivo: ogni punto è un’invenzione. Frecce per spostarti nel tempo, Invio per aprire la scheda."></canvas>
+    <div class="apertura">
+      <h1>Da dove vengono <span>le cose</span></h1>
+      <p><b class="n-tot"></b> invenzioni, dalla prima scheggia di pietra a oggi. Ogni punto è un’invenzione: scorri e andrà al suo posto nel tempo.</p>
+    </div>
+    <p class="forma" aria-live="off"></p>
+    <div class="ere-capo" id="ere-capo"></div>
+    <div class="ere" id="ere" role="group" aria-label="Apri una sola era"></div>
+    <div class="comandi">
+      <div class="viste" role="group" aria-label="Disponi le invenzioni per">
+        <button data-vista="tempo" aria-pressed="true">Tempo</button><button data-vista="mappa" aria-pressed="false">Luogo</button><button data-vista="eta" aria-pressed="false">Età</button>
+      </div>
+      <div class="gruppi" data-gruppi role="group" aria-label="Mostra solo questi gruppi"></div>
+      <div class="zoom" role="group" aria-label="Ingrandimento">
+        <button data-zoom="-1" aria-label="Riduci">−</button><button data-zoom="1" aria-label="Ingrandisci">+</button>
+      </div>
+    </div>
+    <div class="lume" id="lume" aria-hidden="true"></div>
+  </div>
+  <div id="atlante" class="ancora"></div>
+</section>
+
+<section id="strati" class="strati" aria-labelledby="t-strati">
+  <div class="intro">
+    <h2 id="t-strati">Attraversa le ere</h2>
+    <p>Dalla più antica alla più recente, un’era dopo l’altra. Il nome è tanto più largo quante più lingue di Wikipedia raccontano l’invenzione.</p>
+  </div>
+  <div class="filtri" id="filtri">
+    <div class="gruppi" data-gruppi role="group" aria-label="Gruppi"></div>
+    <div class="scelte">
+      <label>Era<select id="f-periodo"><option value="">Tutte</option></select></label>
+      <label>Paese<select id="f-paese"><option value="">Tutti</option></select></label>
+      <label>Continente<select id="f-continente"><option value="">Tutti</option></select></label>
+      <button id="f-parte" class="clade" hidden></button>
+      <p id="conto" role="status"></p>
+      <button id="azzera" hidden>Azzera filtri</button>
+    </div>
+  </div>
+  <div class="colonne">
+    <aside class="sonda" aria-label="Ere">
+      <p class="ma"><b id="ma">3,3</b><span id="era">milioni di anni fa</span></p>
+      <nav id="colonna" aria-label="Vai all’era"></nav>
+    </aside>
+    <div id="piani"></div>
+  </div>
+</section>
+
+<section id="fine" class="fine" aria-labelledby="t-fine">
+  <canvas id="tela-fine" aria-hidden="true"></canvas>
+  <div>
+    <h2 id="t-fine">Tutto in un giorno</h2>
+    <p class="orologio" aria-hidden="true"><b id="fine-ora">0:00:00</b><span class="o-anno" id="fine-anno"></span><span><span id="fine-num">0</span> invenzioni</span></p>
+    <p class="resta">Se i 3,3 milioni di anni dalla prima pietra scheggiata fossero un giorno, alle 23:59 ne avremmo solo <span id="prima"></span>. Le altre <span id="dopo"></span> arrivano nell’ultimo minuto, e metà di tutte dopo il <span id="meta"></span>: gli ultimi <span id="fine-ist"></span> secondi.</p>
+    <button id="rifai">Rivedi dall’inizio</button>
+  </div>
+</section>
+
+<section id="perduti" class="perduti" aria-labelledby="t-perduti">
+  <div class="intro">
+    <h2 id="t-perduti">Chi l’ha inventato davvero?</h2>
+    <p><b id="n-perduti"></b> cose che si sentono dire sulle invenzioni e che non stanno proprio così: meriti dati alla persona sbagliata, idee più vecchie di quanto si creda e storie mai successe.</p>
+  </div>
+  <div class="motivi" id="motivi" role="group" aria-label="Motivo"></div>
+  <ul id="lista-perduti"></ul>
+</section>
+<section id="fonti" class="perduti fonti" aria-labelledby="t-fonti">
+  <div class="intro">
+    <h2 id="t-fonti">Dove cercare ancora</h2>
+    <p>Documentari, podcast, musei e archivi di brevetti per andare oltre questo atlante. Quasi tutti si consultano gratis; alcuni chiedono la registrazione.</p>
+  </div>
+  <div id="lista-fonti"></div>
+</section>
+</main>
+
+<footer class="piede">
+  <p style="margin:0 0 40px"><a href="../Storia/index.html">Vai all’atlante della storia</a> · <a href="../Dinosauri/index.html">Vai all’atlante dei dinosauri</a></p>
+  <h2>Da dove vengono i dati</h2>
+  <p>Nessun elenco può contenere tutte le invenzioni. Il nucleo, circa novecento, è scelto a mano confrontando <a href="https://www.wikidata.org">Wikidata</a> (CC0), le cronologie di Wikipedia e l’elenco delle <a href="https://ethw.org/Milestones:List_of_IEEE_Milestones">IEEE Milestones</a>. Le altre vengono dalla <a href="https://www.invent.org/inductees">National Inventors Hall of Fame</a>: nomi e brevetti sono i suoi, i titoli in italiano sono nostri. <b id="n-brevetti"></b> schede portano al testo del brevetto su Google Patents. I collegamenti all’informatica rimandano anche al <a href="https://www.computerhistory.org/timeline/">Computer History Museum</a>.</p>
+  <p>I testi sono estratti dall’introduzione delle voci di <a href="https://it.wikipedia.org">Wikipedia in italiano</a> (CC BY-SA 4.0); alcuni, dove la voce manca, sono scritti per questo atlante. Raccolta del 29 dicembre 2026.</p>
+  <p>Una data sola è quasi sempre una semplificazione. Per le cose antiche è quella del reperto più vecchio conosciuto, e può cambiare con il prossimo scavo. Per quelle moderne può essere l’idea, il primo esemplare o il brevetto. Per molte voci della Hall of Fame è l’anno del primo brevetto statunitense, ricavato dal suo numero: può scostarsi di un anno.</p>
+  <p>I legami fra un’invenzione e l’altra sono una nostra scelta: indicano i passaggi principali, non tutti.</p>
+  <p>Questa scelta ha un’inclinazione: gli Stati Uniti pesano molto, perché la Hall of Fame premia chi ha un brevetto americano, e l’Europa più del resto del mondo. Le invenzioni senza autore, come quelle di chi lavorava in casa o nei campi, hanno lasciato meno tracce.</p>
+  <p>I collegamenti a enciclopedie e archivi vengono dagli identificativi di Wikidata, i podcast dai cataloghi pubblici della BBC, i filmati da Internet Archive, Wikimedia Commons e YouTube. I video possono sparire. Dove non c’è una pagina dedicata, la scheda propone ricerche già pronte.</p>
+  <p>Le immagini vengono da Wikimedia Commons, ridimensionate e convertite in WebP; autore e licenza sono indicati in ogni scheda. Sagome: <a href="https://game-icons.net">game-icons.net</a>, di Delapouite, Lorc e altri (CC BY 3.0). Mappa: Natural Earth. Carattere: Archivo.</p>
+</footer>
+
+<dialog id="scheda" aria-labelledby="s-nome"><div class="s-corpo" id="s-corpo"></div></dialog>
+<noscript><p style="padding:2rem">Per vedere l’atlante serve JavaScript.</p></noscript>
+<script src="dati/invenzioni.js"></script>
+<script src="dati/forme.js"></script>
+<script src="dati/leggende.js"></script>
+<script src="dati/fonti.js"></script>
+<script src="js/base.js"></script>
+<script src="js/atlante.js"></script>
+<script src="js/catalogo.js"></script>
+<script src="js/scheda.js"></script>
+<script src="js/fine.js"></script>
+<script src="dati/testi.js" defer></script>
+<script src="dati/link.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dentro di te, pezzo per pezzo</title>
+<meta name="description" content="Il corpo umano in tre dimensioni: 918 strutture fra ossa, muscoli, vasi, nervi, organi e cellule, da girare, smontare e confrontare.">
+<meta name="theme-color" content="#0f1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1211'/%3E%3Ccircle cx='10' cy='20' r='4' fill='%23dd4b32'/%3E%3Ccircle cx='18' cy='12' r='4' fill='%23bf9320'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ece6d9'/%3E%3C/svg%3E">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<a class="salta" href="#strati">Vai al catalogo</a>
+<header class="testata">
+  <a class="marchio" href="../Atlanti/index.html" title="Scegli un altro atlante">Corpo umano</a>
+  <nav aria-label="Sezioni"><a href="#atlante">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Vero o falso?</a><a href="#fonti">Dove cercare</a><a href="../Atlanti/index.html">Altri atlanti</a></nav>
+  <div class="cerca" role="search"><input id="cerca" type="search" placeholder="Cerca nel corpo" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="esiti" aria-label="Cerca un organo, un osso o un muscolo"><ul id="esiti" role="listbox" aria-label="Risultati" hidden></ul></div>
+</header>
+<main>
+<section id="palco" class="palco" aria-label="Atlante del corpo umano">
+  <div class="scena">
+    <canvas id="tela" tabindex="0" role="application" aria-label="Corpo umano interattivo. Frecce a destra e a sinistra per girarlo, su e giù per passare da una struttura all’altra, Invio per aprire la scheda."></canvas>
+    <div class="apertura"><h1>Dentro di te <span>pezzo per pezzo</span></h1><p><b class="n-tot"></b> strutture, dalle molecole alle ossa. I punti seguono la forma vera di ogni pezzo: scorri, giralo e smontalo.</p></div>
+    <p class="forma" aria-live="off"></p>
+    <div class="ere-capo" id="ere-capo"></div><div class="ere" id="ere" role="group" aria-label="Apri una sola parte del corpo"></div>
+    <div class="comandi">
+      <div class="viste" role="group" aria-label="Mostra il corpo"><button data-vista="corpo" aria-pressed="true">Corpo</button><button data-vista="sistemi" aria-pressed="false">Sistemi</button><button data-vista="misure" aria-pressed="false">Misure</button></div>
+      <div class="gruppi" data-gruppi role="group" aria-label="Mostra solo questi sistemi"></div>
+      <div class="zoom" role="group" aria-label="Ingrandimento"><button data-zoom="-1" aria-label="Riduci">−</button><button data-zoom="1" aria-label="Ingrandisci">+</button></div>
+    </div>
+    <div class="lume" id="lume" aria-hidden="true"></div>
+  </div>
+  <div id="atlante" class="ancora"></div>
+</section>
+<section id="strati" class="strati" aria-labelledby="t-strati">
+  <div class="intro"><h2 id="t-strati">Dalla testa ai piedi</h2><p>Una parte dopo l’altra, scendendo. Il nome è tanto più largo quante più lingue di Wikipedia ne parlano.</p></div>
+  <div class="filtri" id="filtri"><div class="gruppi" data-gruppi role="group" aria-label="Sistemi"></div><div class="scelte"><button id="f-parte" class="clade" hidden></button><p id="conto" role="status"></p><button id="azzera" hidden>Azzera filtri</button></div></div>
+  <div class="colonne"><aside class="sonda" aria-label="Parti del corpo"><p class="ma"><b id="ma">173</b><span id="era">centimetri da terra</span></p><nav id="colonna" aria-label="Vai alla parte"></nav></aside><div id="piani"></div></div>
+</section>
+<section id="fine" class="fine" aria-labelledby="t-fine"><canvas id="tela-fine" aria-hidden="true"></canvas>
+  <div><h2 id="t-fine">Intanto, dentro di te</h2><p>Da quando hai aperto questa pagina, più o meno. Sono medie di un adulto a riposo.</p><ul class="conti" id="conti"></ul></div>
+</section>
+<section id="perduti" class="perduti" aria-labelledby="t-perduti">
+  <div class="intro"><h2 id="t-perduti">Vero o falso?</h2><p><b id="n-perduti"></b> cose che si sentono dire sul corpo e che non stanno proprio così.</p></div>
+  <div class="motivi" id="motivi" role="group" aria-label="Motivo"></div><ul id="lista-perduti"></ul>
+</section>
+<section id="fonti" class="perduti fonti" aria-labelledby="t-fonti">
+  <div class="intro"><h2 id="t-fonti">Dove cercare ancora</h2><p>Documentari, modelli in tre dimensioni, manuali affidabili e musei. Quasi tutto si consulta gratis.</p></div><div id="lista-fonti"></div>
+</section>
+</main>
+<footer class="piede">
+  <p style="margin:0 0 40px"><a href="../Atlanti/index.html">Scegli un altro atlante</a></p>
+  <h2>Da dove vengono i dati</h2>
+  <p>La forma e la posizione delle strutture vengono da <a href="https://lifesciencedb.jp/bp3d/">BodyParts3D</a>, © The Database Center for Life Science, con licenza <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Da ogni modello abbiamo preso alcuni punti della superficie: questi sono i punti che vedi.</p>
+  <p>Il modello è uno solo, di un uomo adulto. Le misure con «lunghezza massima nel modello» sono le sue, e un altro corpo ne avrebbe di diverse. Gli organi femminili, le cellule e altre parti che il modello non contiene sono aggiunti a mano, con valori tipici e una posizione indicativa.</p>
+  <p>I testi sono estratti dall’introduzione delle voci di <a href="https://it.wikipedia.org">Wikipedia in italiano</a> (CC BY-SA 4.0). Dove la voce manca, la scheda descrive solo posizione e misura. Le strutture molto piccole condividono a volte la voce della parte a cui appartengono. I nomi latini e i collegamenti vengono da <a href="https://www.wikidata.org">Wikidata</a> (CC0). Raccolta del 30 dicembre 2026.</p>
+  <p>Questo atlante serve a curiosare e a studiare. Non dà consigli medici: per un problema di salute chiedi a chi ti cura.</p>
+  <p>Le immagini vengono da Wikimedia Commons; autore e licenza sono in ogni scheda. Simboli: <a href="https://game-icons.net">game-icons.net</a>, di Delapouite e Lorc (CC BY 3.0). Carattere: Archivo.</p>
+</footer>
+<dialog id="scheda" aria-labelledby="s-nome"><div class="s-corpo" id="s-corpo"></div></dialog>
+<noscript><p style="padding:2rem">Per vedere l’atlante serve JavaScript.</p></noscript>
+<script src="dati/voci.js"></script>
+<script src="dati/nuvola.js"></script>
+<script src="dati/icone.js"></script>
+<script src="dati/miti.js"></script>
+<script src="dati/fonti.js"></script>
+<script src="js/utili.js"></script>
+<script src="js/base.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/atlante.js"></script>
+<script src="js/fine.js"></script>
+<script src="dati/testi.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Star Wars, una galassia da mappare</title>
+<meta name="description" content="Diecimila voci di Star Wars sulla mappa della galassia e nel tempo: personaggi, mondi, specie, navi, battaglie, film e serie.">
+<meta name="theme-color" content="#0f1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1211'/%3E%3Ccircle cx='10' cy='20' r='4' fill='%23dd4b32'/%3E%3Ccircle cx='18' cy='12' r='4' fill='%23bf9320'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ece6d9'/%3E%3C/svg%3E">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<a class="salta" href="#strati">Vai al catalogo</a>
+<header class="testata">
+  <a class="marchio" href="../Atlanti/index.html" title="Scegli un altro atlante">Star Wars</a>
+  <nav aria-label="Sezioni"><a href="#atlante">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Vero o falso?</a><a href="#fonti">Dove cercare</a><a href="../Atlanti/index.html">Altri atlanti</a></nav>
+  <div class="cerca" role="search"><input id="cerca" type="search" placeholder="Cerca nella galassia" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="esiti" aria-label="Cerca nella galassia"><ul id="esiti" role="listbox" aria-label="Risultati" hidden></ul></div>
+</header>
+<main>
+<section id="palco" class="palco" aria-label="Atlante">
+  <div class="scena">
+    <canvas id="tela" tabindex="0" role="application" aria-label="Atlante interattivo: ogni punto è una voce. Frecce per passare dall’uno all’altro, Invio per aprire la scheda."></canvas>
+    <div class="apertura"><h1>Star Wars <span>una galassia da mappare</span></h1><p><b class="n-tot"></b> voci fra personaggi, mondi, navi, battaglie e film. Ogni punto è una di loro: scorri e troverà il suo posto.</p></div>
+    <p class="forma" aria-live="off"></p>
+    <div class="ere-capo" id="ere-capo"></div><div class="ere" id="ere" role="group" aria-label="Apri una sola età"></div>
+    <div class="comandi">
+      <div class="viste" role="group" aria-label="Disponi i punti per"><button data-vista="galassia" aria-pressed="true">Galassia</button><button data-vista="tempo" aria-pressed="false">Tempo</button><button data-vista="opere" aria-pressed="false">Film e serie</button></div>
+      <div class="gruppi" data-gruppi role="group" aria-label="Mostra solo questi gruppi"></div>
+      <div class="zoom" role="group" aria-label="Ingrandimento"><button data-zoom="-1" aria-label="Riduci">−</button><button data-zoom="1" aria-label="Ingrandisci">+</button></div>
+    </div>
+    <div class="lume" id="lume" aria-hidden="true"></div>
+  </div>
+  <div id="atlante" class="ancora"></div>
+</section>
+<section id="strati" class="strati" aria-labelledby="t-strati">
+  <div class="intro"><h2 id="t-strati">Trentasettemila anni</h2><p>Dalle origini dei Jedi al Primo Ordine, e poi i film, le serie e i giochi del nostro mondo. Il nome è tanto più largo quanto più la voce è importante.</p></div>
+  <div class="filtri" id="filtri"><div class="gruppi" data-gruppi role="group" aria-label="Gruppi"></div><div class="scelte"><button id="f-parte" class="clade" hidden></button><p id="conto" role="status"></p><button id="azzera" hidden>Azzera filtri</button></div></div>
+  <div class="colonne"><aside class="sonda" aria-label="Età"><p class="ma"><b id="ma"></b><span id="era"></span></p><nav id="colonna" aria-label="Vai all’età"></nav></aside><div id="piani"></div></div>
+</section>
+<section id="fine" class="fine" aria-labelledby="t-fine"><canvas id="tela-fine" aria-hidden="true"></canvas><div><h2 id="t-fine">Una stella per ogni opera</h2><p class="orologio" aria-hidden="true"><b id="fine-anno">1977</b></p><div class="gara"><p><b id="fine-n">0</b><span>film, episodi, giochi e libri</span></p><p><b id="fine-f">0</b><span>di questi sono film</span></p></div><p class="resta"><span>Bianco i film, azzurro serie ed episodi, verde i videogiochi, arancio il resto.</span></p><button id="rifai">Rivedi dall’inizio</button></div></section>
+<section id="perduti" class="perduti" aria-labelledby="t-perduti">
+  <div class="intro"><h2 id="t-perduti">Vero o falso?</h2><p><b id="n-perduti"></b> cose che si ripetono sui film e sulla galassia e che non stanno proprio così.</p></div>
+  <div class="motivi" id="motivi" role="group" aria-label="Motivo"></div><ul id="lista-perduti"></ul>
+</section>
+<section id="fonti" class="perduti fonti" aria-labelledby="t-fonti"><div class="intro"><h2 id="t-fonti">Dove cercare ancora</h2><p>Documentari, enciclopedie, mappe, sceneggiature e luoghi da visitare.</p></div><div id="lista-fonti"></div></section>
+</main>
+<footer class="piede"><p style="margin:0 0 40px"><a href="../Atlanti/index.html">Scegli un altro atlante</a></p><h2>Da dove vengono i dati</h2>
+  <p>I fatti su personaggi, mondi, navi e battaglie vengono da <a href="https://starwars.fandom.com/">Wookieepedia</a>, scritta dai fan (CC BY-SA). Film, serie, episodi, giochi e libri vengono da <a href="https://www.wikidata.org">Wikidata</a> (CC0). Raccolta del 30 dicembre 2026.</p>
+  <p>Wookieepedia ha oltre 200 mila voci: qui ci sono le più ampie. Il periodo di un personaggio o di una nave è calcolato sulla data centrale fra quelle citate nella sua voce, quindi è indicativo. Le battaglie hanno la loro data.</p>
+  <p>La posizione dei mondi è la casella della griglia galattica ufficiale; dentro la casella il punto è messo a caso.</p>
+  <p>Tutti i disegni sono inventati per questo atlante e generati dai dati: non sono immagini dei film, che sono protette dal diritto d’autore.</p>
+  <p>I testi più lunghi sono estratti dalle voci di <a href="https://it.wikipedia.org">Wikipedia in italiano</a> (CC BY-SA 4.0). Dove mancano, la descrizione è composta dai dati. Molti nomi restano in inglese perché non hanno una versione italiana.</p>
+  <p>Star Wars è un marchio di Lucasfilm. Questo atlante non è collegato a Lucasfilm né a Disney. Simboli: <a href="https://game-icons.net">game-icons.net</a>, di Lorc e Delapouite (CC BY 3.0). Carattere: Archivo.</p>
+</footer>
+<dialog id="scheda" aria-labelledby="s-nome"><div class="s-corpo" id="s-corpo"></div></dialog>
+<noscript><p style="padding:2rem">Per vedere l’atlante serve JavaScript.</p></noscript>
+<script src="dati/voci.js"></script>
+<script src="dati/icone.js"></script>
+<script src="dati/miti.js"></script>
+<script src="dati/fonti.js"></script>
+<script src="js/utili.js"></script>
+<script src="js/base.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/viste.js"></script>
+<script src="js/punti.js"></script>
+<script src="js/fine.js"></script>
+<script src="dati/testi.js" defer></script>
+</body>
+</html>
