@@ -4,90 +4,53 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sei atlanti da esplorare</title>
-<meta name="description" content="Sei atlanti interattivi: dinosauri, storia, invenzioni, corpo umano, fumetti Marvel e DC, Star Wars.">
-<meta name="theme-color" content="#0f1211">
+<meta name="description" content="Sei atlanti interattivi: dinosauri, storia, invenzioni, corpo umano, fumetti Marvel e DC, Star Wars. Un punto per ogni voce.">
+<meta name="theme-color" content="#1c5a45">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1211'/%3E%3Ccircle cx='10' cy='20' r='4' fill='%23dd4b32'/%3E%3Ccircle cx='18' cy='12' r='4' fill='%23bf9320'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ece6d9'/%3E%3C/svg%3E">
 <link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(font/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--fondo:#0f1211;--osso:#ece6d9;--uscita:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+:root{--uscita:cubic-bezier(.16,1,.3,1);--bordo:clamp(18px,3.4vw,56px)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--fondo);color:var(--osso);font:400 16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
-h1{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;padding:6px 16px;background:var(--fondo);top:clamp(18px,3.4vh,34px);text-align:center;font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:560;pointer-events:none}
-main{position:relative;height:100vh;height:100svh;display:grid;grid-template:1fr 1fr/1fr 1fr 1fr;transition:grid-template-columns .9s var(--uscita)}
-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding:clamp(18px,2.4vw,40px);padding-bottom:clamp(16px,3.4vh,34px);color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-a{border-left:1px solid #2c322f;border-top:1px solid #2c322f}a:nth-of-type(3n+1){border-left:0}a:nth-of-type(-n+3){border-top:0}
-strong{display:block;font-size:clamp(1.9rem,min(3.6vw,6.4vh),4.2rem);line-height:1;letter-spacing:-.035em;font-weight:560;font-stretch:80%;transition:font-stretch .9s var(--uscita),font-weight .9s var(--uscita)}
-span{margin-top:8px;font-size:clamp(.95rem,1.1vw,1.1rem);color:#d2ccbe;max-width:36ch}
-a:focus-visible{outline:2px solid var(--osso);outline-offset:-8px;border-radius:8px}
-@media(hover:hover) and (min-width:761px){
- main:has(a:nth-of-type(3n+1):is(:hover,:focus-visible)){grid-template-columns:1.35fr 1fr 1fr}main:has(a:nth-of-type(3n+2):is(:hover,:focus-visible)){grid-template-columns:1fr 1.35fr 1fr}main:has(a:nth-of-type(3n):is(:hover,:focus-visible)){grid-template-columns:1fr 1fr 1.35fr}
- a:is(:hover,:focus-visible) strong{font-stretch:125%;font-weight:780}
-}
-@media(max-width:760px){
- main{grid-template:1.12fr 1fr 1fr/1fr 1fr}a{padding:10px 14px 14px}a:nth-of-type(n){border-left:0;border-top:1px solid #2c322f}a:nth-of-type(2n){border-left:1px solid #2c322f}a:nth-of-type(-n+2){border-top:0}
- strong{font-size:clamp(1.3rem,6.4vw,2rem);font-stretch:100%;font-weight:760}span{margin-top:4px;font-size:.9rem;line-height:1.35;min-height:2.7em}
+/* ogni atlante ha il suo mondo: fondo e inchiostro */
+html{background:#1c5a45}
+body{--fondo:#1c5a45;--ink:#f6efdf;min-height:100vh;min-height:100svh;background:var(--fondo);color:var(--ink);font:400 16px/1.45 Archivo,system-ui,sans-serif;transition:background-color .9s var(--uscita),color .5s;overflow-x:hidden}
+body[data-k=storia]{--fondo:#9f3820}body[data-k=invenzioni]{--fondo:#e3ac1f;--ink:#17130a}body[data-k=corpo]{--fondo:#e79bb0;--ink:#2a0b16}body[data-k=fumetti]{--fondo:#2346c2}body[data-k=starwars]{--fondo:#0c0e14}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100vh;min-height:100svh;padding:var(--bordo);display:flex;flex-direction:column;justify-content:space-between;gap:24px;pointer-events:none}
+h1{font-size:clamp(1.05rem,1.35vw,1.35rem);line-height:1.3;font-weight:560;max-width:25ch;text-wrap:balance}
+nav{pointer-events:auto;width:fit-content;max-width:100%}
+nav a{display:flex;align-items:baseline;gap:.22em;width:fit-content;color:inherit;text-decoration:none;font-size:clamp(2rem,min(5vw,9.6vh),6rem);line-height:1.02;letter-spacing:-.03em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+nav b{font-weight:480;font-stretch:66%;opacity:.72;transition:font-stretch .7s var(--uscita),font-weight .7s var(--uscita),opacity .3s}
+nav small{font-size:clamp(1rem,1.25vw,1.3rem);letter-spacing:0;font-weight:560;opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .6s var(--uscita)}
+nav a.su b{font-stretch:112%;font-weight:800;opacity:1}nav a.su small{opacity:1;transform:none}
+nav a:focus-visible,#voce:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+#voce{position:fixed;left:0;top:0;z-index:2;display:block;max-width:min(300px,62vw);padding:9px 14px 10px;border-radius:12px;background:var(--ink);color:var(--fondo);text-decoration:none;line-height:1.25;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,background-color .5s}
+#voce.su{opacity:1;visibility:visible}
+#voce strong{display:block;font-weight:700;font-size:1.05rem}#voce span{font-size:.92rem;font-weight:500}
+@media(max-aspect-ratio:1/1){
+ nav a{font-size:clamp(1.9rem,min(10vw,6vh),5rem)}nav b{font-stretch:75%}nav a.su b{font-stretch:100%}
+ h1{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body data-k="dinosauri">
+<canvas id="tela" aria-hidden="true"></canvas>
 <main>
-  <canvas id="tela" aria-hidden="true"></canvas>
-  <h1>Che cosa vuoi esplorare?</h1>
-  <a href="../Dinosauri/index.html" data-k="dinosauri"><strong>Dinosauri</strong><span>1.468 generi in 180 milioni di anni</span></a>
-  <a href="../Storia/index.html" data-k="storia"><strong>Storia</strong><span>11.782 eventi, dal 2000 a.C. a oggi</span></a>
-  <a href="../Invenzioni/index.html" data-k="invenzioni"><strong>Invenzioni</strong><span>1.308 idee, dalla pietra a oggi</span></a>
-  <a href="../Corpo/index.html" data-k="corpo"><strong>Corpo umano</strong><span>918 parti, dalla testa ai piedi</span></a>
-  <a href="../Fumetti/index.html" data-k="fumetti"><strong>Fumetti</strong><span>14.183 personaggi Marvel e DC</span></a>
-  <a href="../StarWars/index.html" data-k="starwars"><strong>Star Wars</strong><span>10.220 voci di una galassia lontana</span></a>
+  <h1>Sei mondi, 39.879 punti: uno per ogni cosa da scoprire</h1>
+  <nav aria-label="Atlanti">
+    <a class="su" href="../Dinosauri/index.html" data-k="dinosauri"><b>Dinosauri</b><small>1.468 generi</small></a>
+    <a href="../Storia/index.html" data-k="storia"><b>Storia</b><small>11.782 eventi</small></a>
+    <a href="../Invenzioni/index.html" data-k="invenzioni"><b>Invenzioni</b><small>1.308 idee</small></a>
+    <a href="../Corpo/index.html" data-k="corpo"><b>Corpo umano</b><small>918 parti</small></a>
+    <a href="../Fumetti/index.html" data-k="fumetti"><b>Fumetti</b><small>14.183 personaggi</small></a>
+    <a href="../StarWars/index.html" data-k="starwars"><b>Star Wars</b><small>10.220 voci</small></a>
+  </nav>
 </main>
+<a id="voce" href="../Dinosauri/index.html"><strong></strong><span></span></a>
 <script src="forme.js"></script>
-<script>
-const tela = document.querySelector('#tela'), cx = tela.getContext('2d'), FERMO = matchMedia('(prefers-reduced-motion: reduce)').matches, TOCCO = matchMedia('(hover: none)');
-const OSSO = [236, 230, 217], TINTE = ['#dd4b32', '#bf9320', '#1f9e8a', '#4a7fe0', '#cf78b2', '#a19d90'].map(c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)));
-const caso = n => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s) };
-
-// riempie una sagoma con circa N punti su griglia esagonale
-function punti([w, h, specchio, d], N, icona) {
-  const S = 420 / Math.max(w, h), W = Math.ceil(w * S), H = Math.ceil(h * S), c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d', { willReadFrequently: true }); if (specchio) { x.translate(W, 0); x.scale(-1, 1) }
-  x.scale(S, S); if (!icona) { x.translate(0, h); x.scale(.1, -.1) } x.fill(new Path2D(d));
-  const px = x.getImageData(0, 0, W, H).data, prova = p => { const o = []; let r = 0; for (let b = p / 2; b < H; b += p * .866, r++) for (let a = (r % 2) * p / 2; a < W; a += p) if (px[((b | 0) * W + (a | 0)) * 4 + 3] > 110) o.push([a, b]); return o };
-  let lo = 1, hi = 40; for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; prova(m).length >= N ? lo = m : hi = m }
-  const o = prova(lo), xs = o.map(p => p[0]), ys = o.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), lw = Math.max(...xs) - x0, lh = Math.max(...ys) - y0;
-  return { p: o.map(([a, b], i) => ({ x: (a - x0) / lw, y: (b - y0) / lh, r: caso(i + 1), c: TINTE[caso(i + 77) * 6 | 0], luce: 0 })), r: lw / lh, passo: lo / lw };
-}
-const lati = [...document.querySelectorAll('a')].map(el => ({ el, tinta: 0, s: punti(FORME[el.dataset.k], 900, el.dataset.k !== 'dinosauri') }));
-let W, H, dpr, mx = -999, my = -999, attivo = null, T0 = performance.now(), raf = 0;
-function misura() { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); tela.width = W * dpr; tela.height = H * dpr; sveglia() }
-function quadro(t) {
-  raf = 0; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); const st = W < 761;
-  // stessa grandezza per tutte: stesso numero di punti, stesso passo, stessa linea di terra
-  const spazi = lati.map(l => { const b = l.el.getBoundingClientRect(), su = b.top + (b.top > 9 ? st ? 14 : 24 : st ? 58 : 66); return { b, su, alto: Math.max(30, l.el.firstElementChild.getBoundingClientRect().top - su - (st ? 10 : 18)) } });
-  const largo = st ? W * .4 : W / 3.35 * .82, basso = Math.min(...spazi.map(s => s.alto)), passo = Math.min(...lati.map(l => l.s.passo * Math.min(largo, basso * l.s.r)));
-  for (const [i, l] of lati.entries()) {
-    const { b, su, alto } = spazi[i], w = passo / l.s.passo, h = w / l.s.r, x0 = b.left + (b.width - w) / 2, y0 = su + alto - h, meta = TOCCO.matches || attivo === l.el ? 1 : attivo ? 0 : .3; l.tinta += FERMO ? meta - l.tinta : (meta - l.tinta) * .08;
-    const R = l.s.passo * w * .41, m = l.tinta;
-    cx.globalAlpha = attivo && attivo !== l.el ? .5 + m : 1;
-    for (const p of l.s.p) {
-      const k = FERMO ? 1 : Math.min(1, Math.max(0, (t - T0 - p.r * 700) / 1300)), e = 1 - Math.pow(1 - k, 4); if (!k) continue;
-      let x = x0 + p.x * w + (p.r - .5) * W * .5 * (1 - e), y = y0 + p.y * h + (p.r * 7 % 1 - .5) * H * (1 - e) + (FERMO ? 0 : Math.sin(t / 900 + p.x * 9) * 1.4);
-      const dx = x - mx, dy = y - my, q = Math.hypot(dx, dy), a = q < 95 ? 1 - q / 95 : 0; p.luce += (a - p.luce) * .2;
-      if (q > 1 && !FERMO) { x += dx / q * p.luce * 16; y += dy / q * p.luce * 16 }
-      const g = Math.min(1, m + p.luce); cx.fillStyle = `rgb(${OSSO.map((o, j) => o * .8 + (p.c[j] - o * .8) * g | 0)})`;
-      cx.beginPath(); cx.arc(x, y, R * (1 + p.luce * .9), 0, 6.2832); cx.fill();
-    }
-  }
-  if (!FERMO && !document.hidden) sveglia();
-}
-function sveglia() { if (!raf) raf = requestAnimationFrame(quadro) }
-const scegli = e => { attivo = e; sveglia() };
-for (const { el } of lati) { el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && scegli(el)); el.addEventListener('pointerleave', () => scegli(null)); el.addEventListener('focus', () => el.matches(':focus-visible') && scegli(el)); el.addEventListener('blur', () => scegli(null)) }
-addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; sveglia() } });
-document.addEventListener('pointerleave', () => { mx = my = -999; sveglia() });
-document.addEventListener('visibilitychange', sveglia); addEventListener('resize', misura); addEventListener('pageshow', sveglia); document.fonts.ready.then(sveglia); misura();
-</script>
+<script src="voci.js"></script>
+<script src="ingresso.js"></script>
 </body>
 </html>
