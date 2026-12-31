@@ -67,7 +67,7 @@ let W, H, dpr, cx, cy, att = 0, A = [0, 0, 0, 0, 0, 0], scale = [], raggi = [], 
 let limiti = [10, 0], mouse = [-999, -999, 0], ink = rgb('#f6efdf'), nv = 0, cambioVoce = 0, cambioMondo = 0, scelto = false, sopra = false;
 function misura() {
   W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); tela.width = W * dpr; tela.height = H * dpr;
-  const alto = W <= H, lista = $('nav').getBoundingClientRect(), titolo = $('h1').getBoundingClientRect();
+  const alto = W <= H, lista = $('nav').getBoundingClientRect(), titolo = $('header').getBoundingClientRect();
   // riquadro della figura: a destra dell'elenco, oppure sopra se la finestra è alta
   const r = alto ? [W * .05, titolo.bottom + 14, W * .95, Math.max(titolo.bottom + 120, lista.top - 14)] : [W * .43, H * .07, W * .97, H * .93];
   limiti = alto ? [10, r[3] + 6] : [W * .36, H - 10];

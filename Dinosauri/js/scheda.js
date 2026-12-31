@@ -77,7 +77,7 @@ function apriScheda(d, lastra, storia = true) {
 }
 function chiudiScheda(storia = true) {
   if (!Scheda.open) return; Scheda.classList.add('esce');
-  setTimeout(() => { Scheda.classList.remove('esce'); Scheda.close(); attuale = null; corpoS.innerHTML = ''; document.documentElement.classList.remove('fermo'); document.title = 'Tutti i dinosauri, uno per uno'; provenienza?.focus?.({ preventScroll: true }) }, FERMO.matches ? 0 : 180);
+  setTimeout(() => { Scheda.classList.remove('esce'); Scheda.close(); attuale = null; corpoS.innerHTML = ''; document.documentElement.classList.remove('fermo'); document.title = 'Tutti i dinosauri, uno per uno | Punto per punto'; provenienza?.focus?.({ preventScroll: true }) }, FERMO.matches ? 0 : 180);
   if (storia) history.replaceState(null, '', location.pathname + location.search);
 }
 Scheda.addEventListener('cancel', e => { e.preventDefault(); chiudiScheda() });
