@@ -14,14 +14,14 @@
 <a class="salta" href="#strati">Vai al catalogo</a>
 <header class="testata">
   <a class="marchio" href="../"><span aria-hidden="true">←</span> Torna agli atlanti</a>
-  <nav aria-label="Sezioni"><a href="#atlante">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Vero o falso?</a><a href="#fonti">Dove cercare</a></nav>
+  <nav aria-label="Sezioni"><a href="#atlante">Atlante</a><a href="#uscite">Uscite <b class="u-conta" data-mie-n hidden></b></a><a href="#strati">Catalogo</a><a href="#perduti">Vero o falso?</a><a href="#fonti">Dove cercare</a></nav>
   <div class="cerca" role="search"><input id="cerca" type="search" placeholder="Cerca un manga" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="esiti" aria-label="Cerca un manga"><ul id="esiti" role="listbox" aria-label="Risultati" hidden></ul></div>
 </header>
 <main>
 <section id="palco" class="palco" aria-label="Atlante">
   <div class="scena">
     <canvas id="tela" tabindex="0" role="application" aria-label="Atlante interattivo: ogni punto è un manga. Frecce per passare dall’uno all’altro, Invio per aprire la scheda."></canvas>
-    <div class="apertura"><h1>Manga <span>un secolo di storie</span></h1><p><b class="n-tot"></b> serie, dalle prime strisce a oggi. Ogni punto è una di loro: scorri e si metterà in fila.</p></div>
+    <div class="apertura"><h1>Manga <span>un secolo di storie</span></h1><p><b class="n-tot"></b> serie, dalle prime strisce a oggi. Ogni punto è una di loro: scorri e si metterà in fila.</p><a class="u-vai" href="#uscite">Calendario delle uscite</a></div>
     <p class="forma" aria-live="off"></p>
     <div class="ere-capo" id="ere-capo"></div><div class="ere" id="ere" role="group" aria-label="Apri un solo periodo"></div>
     <div class="comandi">
@@ -32,6 +32,15 @@
     <div class="lume" id="lume" aria-hidden="true"></div>
   </div>
   <div id="atlante" class="ancora"></div>
+</section>
+<section id="uscite" class="uscite" aria-labelledby="t-uscite">
+  <div class="intro"><h2 id="t-uscite">In uscita in Italia</h2><p><b id="u-n"></b> manga in arrivo. Tocca la bandierina di quelli che ti interessano e li ritrovi tutti in «Le mie».</p></div>
+  <div class="u-barra"><div class="viste" role="group" aria-label="Quali uscite"><button data-tab="tutte" aria-pressed="true">Tutte</button><button data-tab="mie" aria-pressed="false">Le mie <b class="u-conta" data-mie-n hidden></b></button></div>
+    <input id="u-cerca" type="search" placeholder="Cerca fra le uscite" autocomplete="off" spellcheck="false" aria-label="Cerca fra le uscite">
+    <label>Editore<select id="u-ed"></select></label><button class="u-tasto" id="u-uno" aria-pressed="false">Solo primi numeri</button><button class="u-tasto" id="u-base" aria-pressed="false">Senza variant e cofanetti</button><button class="u-tasto pieno" id="u-ics" hidden>Aggiungi al calendario del telefono</button></div>
+  <p class="u-avviso" id="u-avviso" hidden role="status">Questo browser non permette di salvare: i segni andranno persi quando chiudi la pagina.</p>
+  <div class="u-colonne"><div class="u-mese"></div><div class="u-lista" aria-live="off"></div></div>
+  <p class="u-fonte">Aggiornato al <span id="u-del"></span>. Gli editori spostano spesso le date: prima di andare in fumetteria, controlla. I segni restano solo su questo dispositivo.</p>
 </section>
 <section id="strati" class="strati" aria-labelledby="t-strati">
   <div class="intro"><h2 id="t-strati">Dalle strisce al telefono</h2><p>Il nome è tanto più largo quanto più quel manga è conosciuto nel mondo.</p></div>
@@ -49,6 +58,7 @@
   <p>Titoli, autori, date, riviste e generi vengono da <a href="https://www.wikidata.org">Wikidata</a> (CC0) e dai riquadri delle voci di Wikipedia in italiano, inglese e giapponese (CC BY-SA 4.0). Raccolta del 31 dicembre 2026.</p>
   <p>Non ci sono tutti: mancano i manga senza un anno di uscita o senza un titolo in lettere latine, e quelli per soli adulti. Gli anni recenti sono descritti meglio di quelli lontani, quindi i primi decenni sembrano più vuoti di quanto fossero.</p>
   <p>Quando le fonti non dicono a quale pubblico è rivolto un manga, lo ricaviamo dalla rivista, se quasi tutti gli altri manga di quella rivista hanno lo stesso pubblico. La scheda lo segnala.</p>
+  <p>Le uscite di Star Comics vengono dal <a href="https://www.starcomics.com/uscite">suo sito</a>, quelle degli altri editori dai preordini di <a href="https://mycomics.it/preordini">MyComics</a>, un negozio che non è collegato a questo atlante. Mancano i manga ancora senza una data.</p>
   <p>Le copertine sono inventate per questo atlante. Quelle vere sono protette dal diritto d’autore: da ogni scheda c’è un collegamento per vederle.</p>
   <p>I testi più lunghi sono estratti dalle voci di <a href="https://it.wikipedia.org">Wikipedia in italiano</a> (CC BY-SA 4.0). Titoli e nomi appartengono ai rispettivi autori ed editori, che non sono collegati a questo atlante. Simboli: <a href="https://game-icons.net">game-icons.net</a>, di Lorc, Delapouite e altri (CC BY 3.0). Carattere: Archivo.</p>
 </footer>
@@ -56,12 +66,14 @@
 <noscript><p style="padding:2rem">Per vedere l’atlante serve JavaScript.</p></noscript>
 <script src="dati/voci.js"></script>
 <script src="dati/icone.js"></script>
+<script src="dati/uscite.js"></script>
 <script src="dati/miti.js"></script>
 <script src="dati/fonti.js"></script>
 <script src="../Atlanti/lente.js"></script>
 <script src="js/utili.js"></script>
 <script src="js/base.js"></script>
 <script src="js/comune.js"></script>
+<script src="js/uscite.js"></script>
 <script src="js/viste.js"></script>
 <script src="js/punti.js"></script>
 <script src="js/fine.js"></script>
