@@ -383,3 +383,4 @@ window.USCITE_DEL='2026-12-31';window.EDITORI=["Canicola Edizioni","Dokusho Ediz
 {"k":"m590072","d":"2027-05-29","t":"Mondo Manganime 59","e":10,"u":"https://mycomics.it/shop/mondo-manganime-vol-59-le-situazioni-di-lui-lei-rba-italiano","s":"mondo manganime","n":59,"p":"10,99"},
 {"k":"m590074","d":"2027-06-05","t":"Mondo Manganime 60","e":10,"u":"https://mycomics.it/shop/mondo-manganime-vol-60-il-gruppo-del-24-rba-italiano","s":"mondo manganime","n":60,"p":"10,99"}
 ];
+
