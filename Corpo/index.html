@@ -14,7 +14,7 @@
 <a class="salta" href="#strati">Vai al catalogo</a>
 <header class="testata">
   <a class="marchio" href="../"><span aria-hidden="true">←</span> Torna agli atlanti</a>
-  <nav aria-label="Sezioni"><a href="#atlante">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Vero o falso?</a><a href="#fonti">Dove cercare</a></nav>
+  <nav aria-label="Sezioni"><a href="#tavola">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Vero o falso?</a><a href="#fonti">Dove cercare</a></nav>
   <div class="cerca" role="search"><input id="cerca" type="search" placeholder="Cerca nel corpo" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="esiti" aria-label="Cerca un organo, un osso o un muscolo"><ul id="esiti" role="listbox" aria-label="Risultati" hidden></ul></div>
 </header>
 <main>
@@ -27,11 +27,11 @@
     <div class="comandi">
       <div class="viste" role="group" aria-label="Mostra il corpo"><button data-vista="corpo" aria-pressed="true">Corpo</button><button data-vista="sistemi" aria-pressed="false">Sistemi</button><button data-vista="misure" aria-pressed="false">Misure</button></div>
       <div class="gruppi" data-gruppi role="group" aria-label="Mostra solo questi sistemi"></div>
-      <div class="zoom" role="group" aria-label="Ingrandimento"><button data-zoom="-1" aria-label="Riduci">−</button><button data-zoom="1" aria-label="Ingrandisci">+</button></div>
+      <div class="zoom" role="group" aria-label="Ingrandimento"><button data-zoom="0" class="tutto">Tutto</button><button data-zoom="-1" aria-label="Riduci">−</button><button data-zoom="1" aria-label="Ingrandisci">+</button></div>
     </div>
     <div class="lume" id="lume" aria-hidden="true"></div>
   </div>
-  <div id="atlante" class="ancora"></div>
+  <div id="tavola" class="ancora"></div>
 </section>
 <section id="strati" class="strati" aria-labelledby="t-strati">
   <div class="intro"><h2 id="t-strati">Dalla testa ai piedi</h2><p>Una parte dopo l’altra, scendendo. Il nome è tanto più largo quante più lingue di Wikipedia ne parlano.</p></div>
@@ -65,6 +65,7 @@
 <script src="dati/icone.js"></script>
 <script src="dati/miti.js"></script>
 <script src="dati/fonti.js"></script>
+<script src="../Atlanti/lente.js"></script>
 <script src="js/utili.js"></script>
 <script src="js/base.js"></script>
 <script src="js/comune.js"></script>

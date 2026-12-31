@@ -12,7 +12,7 @@ const Atlante = (() => {
   function misura() {
     const r = tela.parentElement.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
     tela.width = W * dpr; tela.height = H * dpr;
-    area = stretto() ? { l: 14, r: W - 14, t: 158, b: H - 222 } : { l: 168, r: W - 36, t: 160, b: H - (W < 1240 ? 186 : 132) };
+    area = stretto() ? { l: 14, r: W - 14, t: 158, b: $('.comandi').offsetTop - 46 } : { l: 168, r: W - 36, t: 160, b: H - (W < 1240 ? 186 : 132) }; area.b = Math.min(area.b, $('.comandi').offsetTop - 46);
     z = 1; px = py = 0; disponi(true);
   }
 
@@ -89,14 +89,14 @@ const Atlante = (() => {
   }
 
   const lento = () => vista === 'mappa';
-  const sx = x => lento() ? W / 2 + (x - W / 2) * z + px : area.l + (x - area.l) * z + px;
-  const sy = y => lento() ? H / 2 + (y - H / 2) * z + py : y;
+  const sx = x => lento() ? W / 2 + (x - W / 2) * z + px : area.l + (x - area.l) * z + px, spazio = () => R / .43 * z;
+  const sy = y => lento() ? H / 2 + (y - H / 2) * z + py : area.t + (y - area.t) * z + py;
   function limita() {
-    if (lento()) { const mxx = W / 2 * (z - 1) + 40, myy = H / 2 * (z - 1) + 20; px = clamp(px, -mxx, mxx); py = clamp(py, -myy, myy) } else { px = clamp(px, -(area.r - area.l) * (z - 1), 0); py = 0 }
+    if (lento()) { const mxx = W / 2 * (z - 1) + 40, myy = H / 2 * (z - 1) + 20; px = clamp(px, -mxx, mxx); py = clamp(py, -myy, myy) } else { px = clamp(px, -(area.r - area.l) * (z - 1), 0); py = clamp(py, -(area.b - area.t) * (z - 1), 0) }
   }
   function ingrandisci(f, x = W / 2, y = H / 2) {
-    if (vista === 'forma') return; const z0 = z; z = clamp(z * f, 1, lento() ? 24 : 40); const k = z / z0;
-    if (lento()) { px = x - W / 2 - (x - W / 2 - px) * k; py = y - H / 2 - (y - H / 2 - py) * k } else px = x - area.l - (x - area.l - px) * k;
+    if (vista === 'forma') { if (f > 1.03) Lente.entra(); return } const z0 = z; z = clamp(z * f, 1, Math.max(4, Lente.massimo() * .43 / R)); const k = z / z0;
+    if (lento()) { px = x - W / 2 - (x - W / 2 - px) * k; py = y - H / 2 - (y - H / 2 - py) * k } else { px = x - area.l - (x - area.l - px) * k; py = y - area.t - (y - area.t - py) * k }
     limita(); tEtich = 0; sveglia();
   }
 
@@ -119,9 +119,9 @@ const Atlante = (() => {
       for (const y of anni) { const x = sx(tx(y)), t = y < 0 ? -y + ' a.C.' : y === 1 ? '1 d.C.' : y; if (x < area.l - 4 || x > W - 14 || x - fino < (st ? 46 : 44)) continue; fino = x; cx.fillText(t, x, area.b + 28) }
       cx.textAlign = 'left';
       for (const c of corsie) {
-        if (c.y > area.t) { cx.strokeStyle = tenue(.07 * a); cx.beginPath(); cx.moveTo(st ? 0 : 24, c.y); cx.lineTo(W, c.y); cx.stroke() }
-        if (st) continue; cx.fillStyle = '#0f1211'; cx.globalAlpha = a; cx.fillRect(0, c.y + 1, area.l - 14, c.h - 2); cx.globalAlpha = 1;
-        cx.fillStyle = tenue(.9 * a); cx.font = FON(560, 14); { const p = GRUPPI[c.k].n.split(/ (?=ed? )/); cx.fillText(p[0], 24, c.c + (p[1] ? -9 : 1)); if (p[1]) cx.fillText(p[1], 24, c.c + 8) }; cx.fillStyle = tenue(.55 * a); cx.font = FON(420, 12); cx.fillText(nf(c.n) + ' eventi', 24, c.c + (GRUPPI[c.k].n.search(/ ed? /) > 0 ? 25 : 17)); cx.font = FON(450, 12);
+        const cy = sy(c.y), y0 = Math.max(area.t, cy), y1 = Math.min(area.b, sy(c.y + c.h)); if (c.y > area.t && cy > area.t && cy < area.b) { cx.strokeStyle = tenue(.07 * a); cx.beginPath(); cx.moveTo(st ? 0 : 24, cy); cx.lineTo(W, cy); cx.stroke() } if (y1 - y0 < 44) continue; const cc = (y0 + y1) / 2;
+        if (st) continue; cx.fillStyle = '#0f1211'; cx.globalAlpha = a; cx.fillRect(0, y0 + 1, area.l - 14, y1 - y0 - 2); cx.globalAlpha = 1;
+        cx.fillStyle = tenue(.9 * a); cx.font = FON(560, 14); { const p = GRUPPI[c.k].n.split(/ (?=ed? )/); cx.fillText(p[0], 24, cc + (p[1] ? -9 : 1)); if (p[1]) cx.fillText(p[1], 24, cc + 8) }; cx.fillStyle = tenue(.55 * a); cx.font = FON(420, 12); cx.fillText(nf(c.n) + ' eventi', 24, cc + (GRUPPI[c.k].n.search(/ ed? /) > 0 ? 25 : 17)); cx.font = FON(450, 12);
       }
     } else if (vista === 'mappa') {
       cx.beginPath(); for (const r of TERRE) { for (let i = 0; i < r.length; i += 2) { const x = sx(mappa.ox + r[i] * mappa.s), y = sy(mappa.oy - r[i + 1] * mappa.s); i ? cx.lineTo(x, y) : cx.moveTo(x, y) } cx.closePath() }
@@ -135,7 +135,7 @@ const Atlante = (() => {
       if (!st) { cx.textAlign = 'left'; cx.fillStyle = tenue(.6 * a); cx.font = FON(420, 13); cx.fillText(`Quanto è durato: ${nf(quanti(d => d.L))} eventi con una durata nota`, 24, area.b + 40) }
     } else if (vista === 'giorno') {
       cx.font = FON(450, 12); cx.textAlign = 'center';
-      MESI.forEach((m, i) => { const x = sx(ax(PRIMA[i])), x1 = sx(ax(PRIMA[i + 1] ?? 366)); if (x1 < 0 || x > W) return; cx.strokeStyle = tenue(.08 * a); cx.beginPath(); cx.moveTo(x, area.t); cx.lineTo(x, area.b); cx.stroke(); cx.fillStyle = tenue(.7 * a); cx.fillText(stretto() ? m[0].toUpperCase() : m, (x + x1) / 2, area.b + 20) });
+      MESI.forEach((m, i) => { const x = sx(ax(PRIMA[i])), x1 = sx(ax(PRIMA[i + 1] ?? 366)); if (x1 < 0 || x > W) return; cx.strokeStyle = tenue(.08 * a); cx.beginPath(); cx.moveTo(x, area.t); cx.lineTo(x, area.b); cx.stroke(); cx.fillStyle = tenue(.7 * a); cx.fillText(stretto() ? m[0].toUpperCase() : m, (Math.max(x, area.l) + Math.min(x1, area.r)) / 2, area.b + 20) });
       cx.strokeStyle = tenue(.2 * a); cx.beginPath(); cx.moveTo(area.l, area.b); cx.lineTo(W, area.b); cx.stroke();
       if (!stretto()) { cx.textAlign = 'left'; cx.fillStyle = tenue(.6 * a); cx.font = FON(420, 13); cx.fillText(`In che giorno dell’anno: ${nf(quanti(d => d.m && d.d))} eventi con una data precisa`, 24, area.b + 40) }
     }
@@ -143,7 +143,7 @@ const Atlante = (() => {
   }
 
   function etichette() {
-    etich = []; if (vista === 'forma') return; const occ = [], off = R * Math.min(2.3, Math.pow(z, .38)) + 6, max = Math.round((stretto() ? 7 : 16 + z * 6) * (era ? era.figli.length ? 2.2 : 3.6 : 1)); cx.font = FON(560, 13);
+    etich = []; if (vista === 'forma' || spazio() >= Lente.SOGLIA) return; const occ = [], off = R * z + 6, max = Math.round((stretto() ? 6 + z * 3 : 16 + z * 6) * (era ? era.figli.length ? 2.2 : 3.6 : 1)); cx.font = FON(560, 13);
     for (const i of NOTI) {
       if (etich.length >= max) break; if (!VIVO[i] || !EVENTI[i].on) continue; const x = sx(X[i]), y = sy(Y[i]); if (x < area.l || x > W - 20 || y < area.t - 30 || y > area.b + 10) continue;
       const testo = era && !NOMI[i].includes(Math.abs(EVENTI[i].y)) ? `${NOMI[i]}, ${quandoBreve(EVENTI[i])}` : NOMI[i], w = cx.measureText(testo).width, dx = x + w + off + 9 > W ? -w - off : off, b = [x + dx - 5, y - 11, x + dx + w + 5, y + 9]; if (b[0] < (lento() ? 4 : area.l - 6)) continue;
@@ -155,8 +155,8 @@ const Atlante = (() => {
     raf = 0; const mosso = eraMoto, dt = clamp((t - ultimo) / 16.7, .1, 6), passi = Math.ceil(dt / 1.5), dp = dt / passi; ultimo = t; let moto = false; const el = t - inizio, inForma = vista === 'forma';
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
     if (!inForma) { sfondo = FERMO.matches ? 1 : Math.min(1, el / 900); if (sfondo < 1) moto = true; fondale(Math.max(0, sfondo * 1.6 - .6)) }
-    const gf = FORME[forma][1], rz = R * Math.min(2.3, Math.pow(z, .38)), RT = 95, resp = Math.sin(t / 1300), att = Math.pow(.8, dp);
-    cx.save(); if (vista !== 'forma' && !lento() && !stretto() && vista === 'tempo') { cx.beginPath(); cx.rect(area.l - 12, 0, W, H); cx.clip() }
+    const gf = FORME[forma][1], rz = R * z, det = !inForma && spazio() >= Lente.SOGLIA, grandi = [], RT = 95, resp = Math.sin(t / 1300), att = Math.pow(.8, dp);
+    cx.save(); if (vista !== 'forma' && !lento() && !stretto() && vista === 'tempo') { cx.beginPath(); cx.rect(area.l - 12, z > 1 ? area.t - 8 : 0, W, z > 1 ? area.b - area.t + 16 : H); cx.clip() } else if (!inForma && z > 1) { const m = lento() && !stretto() ? 34 : 6; cx.beginPath(); cx.rect(0, area.t - m, W, area.b - area.t + 2 * m); cx.clip() }
     const tinta0 = {}; for (const k in GRUPPI) tinta0[k] = `rgb(${GRUPPI[k].rgb})`;
     for (let i = 0; i < N; i++) {
       if (!VIVO[i] && LUCE[i] < .02) continue;
@@ -169,7 +169,7 @@ const Atlante = (() => {
       if (Math.abs(lT - LUCE[i]) > .01) { LUCE[i] += (lT - LUCE[i]) * Math.min(1, (VIVO[i] ? .12 : .3) * dt); moto = true } else LUCE[i] = lT;
       if (Math.abs(tT - TINTA[i]) > .01) { TINTA[i] += (tT - TINTA[i]) * Math.min(1, .06 * dt); moto = true } else TINTA[i] = tT;
       if (LUCE[i] < .02) continue;
-      let x = sx(X[i]), y = sy(Y[i]); if (x < -20 || x > W + 20) continue;
+      let x = sx(X[i]), y = sy(Y[i]); { const m = Math.max(20, rz * 2.4); if (x < -m || x > W + m || y < -m || y > H + m) continue } if (det) { grandi.push([i, x, y, LUCE[i]]); continue }
       if (inForma && !FERMO.matches) y += Math.sin(t / 900 + X[i] * .012) * 2.2 + resp;
       // la torcia: vicino al cursore i punti si accendono e si scansano
       const ddx = x - mx, ddy = y - my, q = ddx * ddx + ddy * ddy; let aT = q < RT * RT ? 1 - Math.sqrt(q) / RT : 0;
@@ -179,6 +179,7 @@ const Atlante = (() => {
       cx.globalAlpha = LUCE[i] * (inForma && d.epo !== gf ? .62 + ACC[i] * .38 : 1); cx.fillStyle = m > .99 && b < .004 ? tinta0[d.g] : `rgb(${f(0)},${f(1)},${f(2)})`;
       const rr = rz * (1 + ACC[i] * (inForma ? 1.3 : .55)); if (rr < 1.25) cx.fillRect(x - rr * .9, y - rr * .9, rr * 1.8, rr * 1.8); else { cx.beginPath(); cx.arc(x, y, rr, 0, 6.2832); cx.fill() }
     }
+    if (det && Lente.disegna(cx, grandi, spazio(), i => { const d = EVENTI[i]; return { k: i, n: d.n, c: GRUPPI[d.g].c, fig: () => foto(d) || sagoma(icona(d)), sotto: [quandoBreve(d), tipo(d)] } })) moto = true;
     cx.globalAlpha = 1;
     if (!inForma && el > 900) {
       if (!tEtich || t - tEtich > 160 && moto || !moto && mosso) { etichette(); tEtich = t }
@@ -187,8 +188,8 @@ const Atlante = (() => {
       cx.globalAlpha = 1;
     }
     cx.restore();
-    const s = sopra >= 0 ? sopra : fuoco;
-    if (s >= 0 && !inForma) {
+    const s = sopra >= 0 ? sopra : fuoco; Lente.stato(inForma ? 1 : z);
+    if (s >= 0 && !inForma && !det) {
       const d = EVENTI[s], x = sx(X[s]), y = sy(Y[s]);
       if (vista === 'tempo') { cx.strokeStyle = GRUPPI[d.g].c; cx.lineWidth = 3; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(Math.max(area.l, sx(tx(d.T))), y); cx.lineTo(sx(tx(d.f ? continuo(...d.f) : d.T)), y); cx.stroke() }
       cx.fillStyle = GRUPPI[d.g].c; cx.strokeStyle = tenue(1); cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y, rz + 4, 0, 6.2832); cx.fill(); cx.stroke();
@@ -200,7 +201,7 @@ const Atlante = (() => {
 
   function vicino(x, y, max) { let m = max * max, s = -1; for (let i = 0; i < N; i++) { if (!VIVO[i] || vista !== 'forma' && !EVENTI[i].on) continue; const a = sx(X[i]) - x, b = sy(Y[i]) - y, q = a * a + b * b; if (q < m) { m = q; s = i } } return s }
   function mostraLume(i, x, y) {
-    if (i < 0) { lume.classList.remove('su'); lume._i = -1; return }
+    if (i < 0) { lume.classList.remove('su'); lume._i = -1; Lente.via(); return }
     const d = EVENTI[i];
     if (lume._i !== i) { lume._i = i; const f = foto(d); lume.style.setProperty('--c', GRUPPI[d.g].c); lume.innerHTML = `<span class="l-img">${f ? `<img src="${f}" alt="">` : sagoma(icona(d))}</span><strong style="${corpoNome(d)}">${esc(d.n)}</strong><span>${tipo(d)}</span><span>${quando(d)}</span>` }
     const w = 232, h = lume.offsetHeight || 230; lume.style.transform = `translate(${clamp(x + 22 + w > W ? x - w - 22 : x + 22, 8, W - w - 8)}px,${clamp(y - h / 2, 74, H - h - 12)}px)`; lume.classList.add('su');
@@ -214,15 +215,15 @@ const Atlante = (() => {
       dita.set(e.pointerId, [x, y]);
       if (dita.size === 2) { const [a, b] = [...dita.values()], q = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pizz) ingrandisci(q / pizz, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pizz = q; trasc.mosso = 99; return }
       const dx = x - trasc.x, dy = y - trasc.y; trasc.mosso += Math.abs(dx) + Math.abs(dy); trasc.x = x; trasc.y = y;
-      if (trasc.mosso > 6 && z > 1 && vista !== 'forma') { px += dx; py += dy; limita(); tEtich = 0; tela.classList.add('presa'); mostraLume(-1); sopra = -1; sveglia(); return }
+      if (trasc.mosso > 6 && z > 1 && vista !== 'forma') { px += dx; py += dy; const y0 = py; limita(); if (e.pointerType === 'touch') Lente.resto(y0 - py); tEtich = 0; tela.classList.add('presa'); mostraLume(-1); sopra = -1; sveglia(); return }
     }
     if (e.pointerType === 'touch') return;
-    mx = x; my = y; fuoco = -1; const s = vicino(x, y, vista === 'forma' ? 14 : 18); sopra = s; tela.style.cursor = s >= 0 ? 'pointer' : z > 1 ? 'grab' : 'default'; mostraLume(s, x, y); sveglia();
+    mx = x; my = y; fuoco = -1; const s = vicino(x, y, vista === 'forma' ? 14 : Math.max(18, spazio() * .5)); sopra = s; tela.style.cursor = s >= 0 ? 'pointer' : z > 1 ? 'grab' : 'default'; mostraLume(s, x, y); sveglia();
   });
   tela.addEventListener('pointerdown', e => { dita.set(e.pointerId, [e.offsetX, e.offsetY]); pizz = 0; if (dita.size === 1) trasc = { x: e.offsetX, y: e.offsetY, mosso: 0 }; if (e.pointerType === 'mouse') tela.setPointerCapture(e.pointerId) });
-  const su = e => { if (!dita.delete(e.pointerId)) return; tela.classList.remove('presa'); if (e.type === 'pointerup' && !dita.size && trasc.mosso < 8) { const s = vicino(e.offsetX, e.offsetY, 22); if (s >= 0) { mostraLume(-1); apriScheda(EVENTI[s]) } } };
+  const su = e => { if (!dita.delete(e.pointerId)) return; tela.classList.remove('presa'); if (e.type === 'pointerup' && !dita.size && trasc.mosso < 8) { if (e.pointerType === 'touch') return Lente.tocco(e, { s: vista === 'forma' ? 0 : spazio(), dentro: vista !== 'forma', vicino, ingrandisci, mostra: (i, x, y) => { fuoco = i; mostraLume(i, x, y); sveglia() }, apri: i => apriScheda(EVENTI[i]) }); const s = vicino(e.offsetX, e.offsetY, Math.max(22, spazio() * .5)); if (s >= 0) { mostraLume(-1); apriScheda(EVENTI[s]) } } };
   tela.addEventListener('pointerup', su); tela.addEventListener('pointercancel', su);
-  tela.addEventListener('pointerleave', () => { mx = my = -999; sopra = -1; mostraLume(-1); sveglia() });
+  tela.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; mx = my = -999; sopra = -1; mostraLume(-1); sveglia() });
   tela.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey || e.shiftKey) || vista === 'forma') return; e.preventDefault(); ingrandisci(Math.exp(-(e.deltaY || e.deltaX) * .0022), e.offsetX, e.offsetY) }, { passive: false });
   tela.addEventListener('dblclick', e => { if (sopra < 0) ingrandisci(2, e.offsetX, e.offsetY) });
   tela.addEventListener('keydown', e => {
@@ -230,11 +231,11 @@ const Atlante = (() => {
     if (pass) { e.preventDefault(); const l = EVENTI.filter(d => d.on && VIVO[d.id]).sort((a, b) => TX[a.id] - TX[b.id]); if (!l.length) return; const k = l.findIndex(d => d.id === fuoco); fuoco = l[clamp(k + pass, 0, l.length - 1)].id; const x = sx(TX[fuoco]); if (x < area.l || x > W - 30) { px -= x - W / 2; limita() } mostraLume(fuoco, sx(TX[fuoco]), sy(TY[fuoco])); tela.setAttribute('aria-label', `${EVENTI[fuoco].n}, ${quando(EVENTI[fuoco])}. Invio per aprire la scheda.`); sveglia() }
     else if (e.key === 'Enter' && fuoco >= 0) apriScheda(EVENTI[fuoco]); else if (e.key === '+') ingrandisci(1.5); else if (e.key === '-') ingrandisci(1 / 1.5);
   });
-  tela.addEventListener('blur', () => { fuoco = -1; mostraLume(-1); sveglia() });
+  tela.addEventListener('blur', () => { if (lume.classList.contains('tocco')) return; fuoco = -1; mostraLume(-1); sveglia() });
 
   function passa(v) { if (v === vista) return; vista = v; z = 1; px = py = 0; sopra = fuoco = -1; mostraLume(-1); palco.classList.toggle('aperto', v !== 'forma'); palco.classList.toggle('sul-tempo', v === 'tempo'); disponi() }
   $$('[data-vista]').forEach(b => b.addEventListener('click', () => { scelta = b.dataset.vista; $$('[data-vista]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (vista === 'forma') $('#atlante').scrollIntoView(); passa(scelta) }));
-  $$('[data-zoom]').forEach(b => b.addEventListener('click', () => ingrandisci(b.dataset.zoom > 0 ? 1.7 : 1 / 1.7)));
+  $$('[data-zoom]').forEach(b => b.addEventListener('click', () => { const v = +b.dataset.zoom, i = v > 0 ? (spazio() < Lente.SOGLIA ? NOTI.find(i => VIVO[i] && EVENTI[i].on && Math.hypot(sx(X[i]) - W / 2, sy(Y[i]) - (area.t + area.b) / 2) < Math.min(W, H) * .36) : null) ?? vicino(W / 2, (area.t + area.b) / 2, 1e4) : -1, c = i < 0 ? [W / 2, (area.t + area.b) / 2] : [sx(X[i]), sy(Y[i])]; mostraLume(-1); fuoco = -1; Lente.dolce(v ? v > 0 ? 2.2 : 1 / 2.2 : 1 / z, k => { const p = i < 0 ? c : [sx(X[i]), sy(Y[i])]; ingrandisci(k, ...p); if (i >= 0) { px += (W / 2 - sx(X[i])) * .2; py += ((area.t + area.b) / 2 - sy(Y[i])) * .2; limita() } }) }));
 
   const scorri = () => { const p = -palco.getBoundingClientRect().top / innerHeight; passa(p > .3 ? scelta : 'forma') };
   addEventListener('scroll', scorri, { passive: true });
@@ -254,9 +255,9 @@ const Atlante = (() => {
   }
   palco.addEventListener('click', e => { const b = e.target.closest('[data-era]'); if (b) { Stato.cambia({ periodo: b.dataset.era }); (capo.querySelector('.torna') || barra.firstElementChild)?.focus({ preventScroll: true }) } });
   Stato.ascolta.push(() => { if (Stato.periodo !== chiave) { z = 1; px = py = 0; sopra = fuoco = -1; mostraLume(-1); disponi() } tEtich = 0; sveglia() });
-  let lw = 0, lh = 0; new ResizeObserver(() => { const r = tela.parentElement.getBoundingClientRect(); if (Math.abs(r.width - lw) > 1 || Math.abs(r.height - lh) > 90) { lw = r.width; lh = r.height; misura() } }).observe(tela.parentElement);
+  let lw = 0, lh = 0, lc = 0; new ResizeObserver(() => { const r = tela.parentElement.getBoundingClientRect(); if (Math.abs(r.width - lw) > 1 || Math.abs(r.height - lh) > 90) { lw = r.width; lh = r.height; misura() } }).observe(tela.parentElement); new ResizeObserver(() => { const h = document.querySelector('.comandi').offsetHeight; if (lc && Math.abs(h - lc) > 3) misura(); lc = h }).observe(document.querySelector('.comandi'));
   // ingresso: polvere che si raccoglie nella prima sagoma
-  misura(); if (!FERMO.matches) for (let i = 0; i < N; i++) { const a = RIT[i] * 6.283, r = Math.max(W, H) * (.35 + .5 * caso(i + 'r')); X[i] = W / 2 + Math.cos(a) * r; Y[i] = H / 2 + Math.sin(a) * r }
+  Lente.collega(() => sveglia()); misura(); if (!FERMO.matches) for (let i = 0; i < N; i++) { const a = RIT[i] * 6.283, r = Math.max(W, H) * (.35 + .5 * caso(i + 'r')); X[i] = W / 2 + Math.cos(a) * r; Y[i] = H / 2 + Math.sin(a) * r }
   document.fonts.ready.then(() => { tEtich = 0; sveglia() }); scorri(); sveglia();
   return { passa };
 })();

@@ -38,7 +38,7 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation}
 #tela{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-4px}
 #tela.presa{cursor:grabbing!important}
 .ancora{position:absolute;top:100vh;scroll-margin-top:0}
-#atlante{scroll-margin-top:0}
+#tavola{scroll-margin-top:0}
 .apertura{position:absolute;left:var(--bordo);bottom:clamp(28px,7vh,72px);max-width:min(620px,48vw);pointer-events:none;transition:opacity .5s,transform .7s var(--uscita)}
 .apertura h1{font-size:clamp(2.6rem,6.4vw,6rem);font-weight:780;font-stretch:125%;line-height:.93;letter-spacing:-.035em}
 .apertura h1 span{display:block;font-stretch:62%;font-weight:420;letter-spacing:-.015em;animation:stringe 2.2s var(--uscita) both}
@@ -247,3 +247,17 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation}
 .anche.s-testo,.s-largo.anche{margin:0!important}
 .conti{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 30px;margin-top:38px;max-width:600px}.conti b{display:block;font-size:clamp(1.7rem,3.2vw,2.9rem);font-weight:760;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}.conti span{color:var(--osso2);font-size:15px;display:block;margin-top:6px}
 @media(max-width:760px){.regolo span:nth-child(3n+2),.regolo span:nth-child(3n){display:none}.s-corpointero{height:340px}.fine{height:140vh}.conti{gap:18px}}
+
+/* La lente: ingrandire, spostarsi, anteprima al tocco */
+.zoom .tutto{display:none;width:auto;padding:0 14px;font-size:15px}.ingrandito .zoom .tutto{display:block}
+@media(min-width:761px){.zoom .tutto{display:block;visibility:hidden}.ingrandito .zoom .tutto{visibility:visible}}
+@media(max-width:760px){.ingrandito .ere button{background:#262c29}}
+.lume button{display:none}.lume.tocco{pointer-events:auto;transform:none!important;z-index:6;left:12px;right:12px;top:auto;bottom:12px;width:auto;max-width:420px;margin-inline:auto;display:grid;grid-template-columns:104px 1fr;gap:3px 14px;padding:12px;border-radius:14px}
+.lume.tocco .l-img{grid-row:1/6;height:auto;min-height:118px}.lume.tocco .l-img>*{height:100%!important;min-height:118px}.lume.tocco>*{min-width:0}.lume.tocco strong{margin:0;font-size:19px!important;align-self:end}.lume.tocco>span:not(.l-img){font-size:14.5px}
+.lume.tocco button{display:block;margin-top:7px;min-height:44px;border-radius:9px;background:var(--osso);color:var(--fondo);font-weight:640;font-size:15.5px}
+@media(max-width:760px){
+ .cerca input{font-size:16px}.testata .cerca{max-width:none}
+ .comandi .gruppi{order:1;width:auto;flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:0;mask-image:linear-gradient(90deg,#000 calc(100% - 22px),#0000)}.comandi .gruppi button{flex:none;min-height:44px;font-size:14px;padding:0 9px 0 4px}
+ .viste{flex:1 1 100%}.viste button{min-height:42px}
+ .zoom{display:flex;order:2;margin:0}.zoom button{width:44px;height:44px}
+}
