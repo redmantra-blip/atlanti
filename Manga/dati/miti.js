@@ -1,0 +1,20 @@
+// [affermazione, come stanno le cose, motivo] p = origini, l = come si leggono, a = chi li fa, o = opere famose
+window.LEGGENDE = [
+  ['Manga vuol dire fumetto giapponese', 'In Giappone la parola indica qualsiasi fumetto, anche Topolino o Spider-Man. Siamo noi a usarla solo per quelli giapponesi.', 'p'],
+  ['I manga li ha inventati Hokusai', 'Gli «Hokusai manga», usciti dal 1814, sono raccolte di schizzi, non storie a fumetti. La parola inoltre circolava già da qualche anno.', 'p'],
+  ['Astro Boy è il primo manga', 'Comincia nel 1952. Prima c’erano già strisce molto popolari, come Norakuro del 1931 e Sazae-san del 1946.', 'p'],
+  ['Manga e anime sono la stessa cosa', 'Il manga si legge, l’anime si guarda. Molti anime nascono da un manga, ma tanti altri da romanzi, videogiochi o idee originali.', 'p'],
+  ['I manga si leggono al contrario', 'Seguono il verso della scrittura giapponese tradizionale: da destra a sinistra, dall’alto in basso. Le prime edizioni occidentali ribaltavano le pagine, e tutti i personaggi diventavano mancini.', 'l'],
+  ['Shōnen e shōjo sono generi', 'Indicano il pubblico a cui si rivolge la rivista: ragazzi o ragazze. Dentro ci può stare qualsiasi genere, dal giallo allo sport.', 'l'],
+  ['Gli shōjo sono solo storie d’amore', 'Fra i manga per ragazze ci sono fantascienza, horror e storia. «La rosa di Versailles», per esempio, racconta la Rivoluzione francese.', 'l'],
+  ['I manga sono roba da bambini', 'I seinen e i josei sono pensati per adulti e parlano anche di lavoro, politica, cucina e malattie.', 'l'],
+  ['Sono in bianco e nero perché si risparmia sui disegnatori', 'Il motivo è la rivista: capitoli frequenti, centinaia di pagine e carta economica. Le pagine a colori esistono, ma sono un’eccezione.', 'l'],
+  ['Gli occhi grandi servono a far sembrare i personaggi occidentali', 'Servono a mostrare le emozioni. Osamu Tezuka, che li rese comuni, si ispirava ai cartoni americani e al teatro Takarazuka.', 'a'],
+  ['Un manga lo fa una persona sola', 'Dietro molte serie ci sono assistenti che disegnano sfondi e retini, e un redattore che segue la storia capitolo per capitolo.', 'a'],
+  ['Death Note è di un solo autore', 'Lo hanno scritto e disegnato in due: Tsugumi Ōba i testi, Takeshi Obata i disegni.', 'a'],
+  ['Le CLAMP sono un’autrice', 'È il nome di un gruppo di autrici, quattro da molti anni, all’inizio molte di più.', 'a'],
+  ['One Piece è il manga più lungo di tutti', 'Supera i cento volumi, ma Golgo 13 ne ha più di duecento e Kochikame si è fermato a duecento dopo quarant’anni.', 'o'],
+  ['Lady Oscar è esistita davvero', 'È un’invenzione di Riyoko Ikeda. Attorno a lei però si muovono persone vere, come Maria Antonietta e il conte di Fersen.', 'o'],
+  ['I Pokémon nascono da un manga', 'Prima viene il videogioco, nel 1996. Manga e cartone sono arrivati dopo.', 'o'],
+  ['Il film di Akira racconta tutto il manga', 'Uscì nel 1988, quando il manga era ancora in corso: finì nel 1990. La storia su carta è molto più ampia.', 'o'],
+];

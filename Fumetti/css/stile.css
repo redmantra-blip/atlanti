@@ -258,3 +258,5 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation}
  .viste{flex:1 1 100%}.viste button{min-height:42px}
  .zoom{display:flex;order:2;margin:0}.zoom button{width:44px;height:44px}
 }
+.s-uff a{display:inline-block;padding:9px 16px;border-radius:9px;background:var(--osso);color:var(--fondo);text-decoration:none;font-weight:620}
+.lastra .vera,.v-img .vera,.lume .l-img .vera{width:100%;height:100%;object-fit:cover;object-position:50% 18%;mix-blend-mode:normal;filter:none}

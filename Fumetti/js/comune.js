@@ -74,7 +74,7 @@ Stato.ascolta.push(() => $$('[data-g]').forEach(b => b.setAttribute('aria-presse
   }
   const altre = n => n > 120 ? `Mostrane altre 120, ne restano ${nf(n)}` : `Mostra le ultime ${nf(n)}`;
   strati.addEventListener('click', e => { const b = e.target.closest('[data-solo]'); if (!b || e.ctrlKey || e.metaKey) return; e.preventDefault(); Stato.cambia({ [K]: b.dataset.solo }); $('#filtri').scrollIntoView({ behavior: 'instant' }) });
-  piani.addEventListener('error', e => { const a = e.target.closest?.('.carta'); if (a && e.target.tagName === 'IMG') e.target.parentElement.innerHTML = sagoma(icona(PER_Q.get(a.dataset.q))) }, true);
+  piani.addEventListener('error', e => { const a = e.target.closest?.('.carta'); if (a && e.target.tagName === 'IMG') e.target.outerHTML = ritratto(PER_Q.get(a.dataset.q)) }, true);
   piani.addEventListener('click', e => {
     const b = e.target.closest('[data-tutti]'); if (b) {
       const id = b.dataset.tutti, sez = b.closest('.piano'), ul = $('.griglia', sez), gia = new Set($$('.carta', ul).map(c => c.dataset.q)), y = scrollY, l = EVENTI.filter(d => d.on && d[K] === id), n = quante(id) + 120; aperti.set(id, n);
@@ -142,6 +142,6 @@ Scheda.addEventListener('click', e => {
   const c = e.target.closest('[data-filtra]'); if (c) { Stato.gruppi.clear(); Stato.cambia({ ...Object.fromEntries(CAMPI.map(k => [k, ''])), [c.dataset.filtra]: c.dataset.valore }); chiudiScheda(); setTimeout(() => $('#filtri').scrollIntoView({ behavior: 'auto' }), 200) }
 });
 Scheda.addEventListener('keydown', e => { if (!attuale) return; const n = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (n && EVENTI[attuale.id + n]) { e.preventDefault(); apriScheda(EVENTI[attuale.id + n]) } });
-Scheda.addEventListener('error', e => { const d = attuale; if (e.target.tagName === 'IMG' && d) { const v = e.target.closest('[data-vai]'); e.target.outerHTML = sagoma(icona(v ? PER_Q.get(v.dataset.vai) : d)) } }, true);
+Scheda.addEventListener('error', e => { const d = attuale; if (e.target.tagName === 'IMG' && d) { const v = e.target.closest('[data-vai]'); e.target.outerHTML = ritratto(v ? PER_Q.get(v.dataset.vai) : d) } }, true);
 const daIndirizzo = () => { const d = PER_Q.get(decodeURIComponent(location.hash.slice(1))); if (d) apriScheda(d, null, false); else if (Scheda.open) chiudiScheda(false) };
 addEventListener('popstate', daIndirizzo); addEventListener('load', daIndirizzo);

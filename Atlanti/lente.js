@@ -1,4 +1,4 @@
-/* La lente, comune ai sei atlanti: ingrandendo, ogni punto diventa la sua immagine con nome e dati.
+/* La lente, comune a tutti gli atlanti: ingrandendo, ogni punto diventa la sua immagine con nome e dati.
    Sul telefono un tocco mostra l'anteprima, due tocchi ingrandiscono. */
 const Lente = (() => {
   const SOGLIA = 44, FERMA = matchMedia('(prefers-reduced-motion: reduce)'), memoria = new Map(), palco = document.querySelector('#palco'), lume = document.querySelector('#lume'), tela = document.querySelector('#tela');

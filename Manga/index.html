@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Manga, un secolo di storie | Punto per punto</title>
+<meta name="description" content="Migliaia di manga in un atlante, dalle prime strisce a oggi: quando nascono, a chi sono rivolti, quanto durano, di che cosa parlano.">
+<meta name="theme-color" content="#0f1211">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1211'/%3E%3Ccircle cx='10' cy='20' r='4' fill='%23dd4b32'/%3E%3Ccircle cx='18' cy='12' r='4' fill='%23bf9320'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ece6d9'/%3E%3C/svg%3E">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/stile.css">
+</head>
+<body>
+<a class="salta" href="#strati">Vai al catalogo</a>
+<header class="testata">
+  <a class="marchio" href="../"><span aria-hidden="true">←</span> Torna agli atlanti</a>
+  <nav aria-label="Sezioni"><a href="#atlante">Atlante</a><a href="#strati">Catalogo</a><a href="#perduti">Vero o falso?</a><a href="#fonti">Dove cercare</a></nav>
+  <div class="cerca" role="search"><input id="cerca" type="search" placeholder="Cerca un manga" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="esiti" aria-label="Cerca un manga"><ul id="esiti" role="listbox" aria-label="Risultati" hidden></ul></div>
+</header>
+<main>
+<section id="palco" class="palco" aria-label="Atlante">
+  <div class="scena">
+    <canvas id="tela" tabindex="0" role="application" aria-label="Atlante interattivo: ogni punto è un manga. Frecce per passare dall’uno all’altro, Invio per aprire la scheda."></canvas>
+    <div class="apertura"><h1>Manga <span>un secolo di storie</span></h1><p><b class="n-tot"></b> serie, dalle prime strisce a oggi. Ogni punto è una di loro: scorri e si metterà in fila.</p></div>
+    <p class="forma" aria-live="off"></p>
+    <div class="ere-capo" id="ere-capo"></div><div class="ere" id="ere" role="group" aria-label="Apri un solo periodo"></div>
+    <div class="comandi">
+      <div class="viste" role="group" aria-label="Disponi i punti per"><button data-vista="tempo" aria-pressed="true">Tempo</button><button data-vista="volumi" aria-pressed="false">Lunghezza</button><button data-vista="generi" aria-pressed="false">Genere</button></div>
+      <div class="gruppi" data-gruppi role="group" aria-label="Mostra solo questi gruppi"></div>
+      <div class="zoom" role="group" aria-label="Ingrandimento"><button data-zoom="0" class="tutto">Tutto</button><button data-zoom="-1" aria-label="Riduci">−</button><button data-zoom="1" aria-label="Ingrandisci">+</button></div>
+    </div>
+    <div class="lume" id="lume" aria-hidden="true"></div>
+  </div>
+  <div id="atlante" class="ancora"></div>
+</section>
+<section id="strati" class="strati" aria-labelledby="t-strati">
+  <div class="intro"><h2 id="t-strati">Dalle strisce al telefono</h2><p>Il nome è tanto più largo quanto più quel manga è conosciuto nel mondo.</p></div>
+  <div class="filtri" id="filtri"><div class="gruppi" data-gruppi role="group" aria-label="Gruppi"></div><div class="scelte"><button id="f-parte" class="clade" hidden></button><p id="conto" role="status"></p><button id="azzera" hidden>Azzera filtri</button></div></div>
+  <div class="colonne"><aside class="sonda" aria-label="Periodi"><p class="ma"><b id="ma"></b><span id="era"></span></p><nav id="colonna" aria-label="Vai al periodo"></nav></aside><div id="piani"></div></div>
+</section>
+<section id="fine" class="fine" aria-labelledby="t-fine"><canvas id="tela-fine" aria-hidden="true"></canvas><div><h2 id="t-fine">Per chi si disegna?</h2><p class="orologio" aria-hidden="true"><b id="fine-anno">1945</b></p><div class="gara"></div><p class="resta"><span id="picco"></span></p><button id="rifai">Rivedi dall’inizio</button></div></section>
+<section id="perduti" class="perduti" aria-labelledby="t-perduti">
+  <div class="intro"><h2 id="t-perduti">Vero o falso?</h2><p><b id="n-perduti"></b> cose che si raccontano sui manga e che non stanno proprio così.</p></div>
+  <div class="motivi" id="motivi" role="group" aria-label="Motivo"></div><ul id="lista-perduti"></ul>
+</section>
+<section id="fonti" class="perduti fonti" aria-labelledby="t-fonti"><div class="intro"><h2 id="t-fonti">Dove cercare ancora</h2><p>Capitoli da leggere gratis in modo legale, schedari, musei ed editori.</p></div><div id="lista-fonti"></div></section>
+</main>
+<footer class="piede"><p style="margin:0 0 40px"><a href="../">Punto per punto: scegli un altro atlante</a></p><h2>Da dove vengono i dati</h2>
+  <p>Titoli, autori, date, riviste e generi vengono da <a href="https://www.wikidata.org">Wikidata</a> (CC0) e dai riquadri delle voci di Wikipedia in italiano, inglese e giapponese (CC BY-SA 4.0). Raccolta del 31 dicembre 2026.</p>
+  <p>Non ci sono tutti: mancano i manga senza un anno di uscita o senza un titolo in lettere latine, e quelli per soli adulti. Gli anni recenti sono descritti meglio di quelli lontani, quindi i primi decenni sembrano più vuoti di quanto fossero.</p>
+  <p>Quando le fonti non dicono a quale pubblico è rivolto un manga, lo ricaviamo dalla rivista, se quasi tutti gli altri manga di quella rivista hanno lo stesso pubblico. La scheda lo segnala.</p>
+  <p>Le copertine sono inventate per questo atlante. Quelle vere sono protette dal diritto d’autore: da ogni scheda c’è un collegamento per vederle.</p>
+  <p>I testi più lunghi sono estratti dalle voci di <a href="https://it.wikipedia.org">Wikipedia in italiano</a> (CC BY-SA 4.0). Titoli e nomi appartengono ai rispettivi autori ed editori, che non sono collegati a questo atlante. Simboli: <a href="https://game-icons.net">game-icons.net</a>, di Lorc, Delapouite e altri (CC BY 3.0). Carattere: Archivo.</p>
+</footer>
+<dialog id="scheda" aria-labelledby="s-nome"><div class="s-corpo" id="s-corpo"></div></dialog>
+<noscript><p style="padding:2rem">Per vedere l’atlante serve JavaScript.</p></noscript>
+<script src="dati/voci.js"></script>
+<script src="dati/icone.js"></script>
+<script src="dati/miti.js"></script>
+<script src="dati/fonti.js"></script>
+<script src="../Atlanti/lente.js"></script>
+<script src="js/utili.js"></script>
+<script src="js/base.js"></script>
+<script src="js/comune.js"></script>
+<script src="js/viste.js"></script>
+<script src="js/punti.js"></script>
+<script src="js/fine.js"></script>
+<script src="dati/testi.js" defer></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* Un punto per ogni voce dei sei atlanti: quelli dell'atlante scelto formano la figura, gli altri restano polvere.
+/* Un punto per ogni voce di tutti gli atlanti: quelli dell'atlante scelto formano la figura, gli altri restano polvere.
    Cambiando mondo sono gli stessi punti a volare da una figura all'altra. */
 const $ = s => document.querySelector(s), tela = $('#tela'), voce = $('#voce'), righe = [...document.querySelectorAll('nav a')];
 const FERMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,7 +103,7 @@ function quadro(t) {
   E = Math.min(1, E + dt / (att === fig ? 1.7 : .5)); if (att !== fig && E === 1) vola(att);
   ang = FERMO ? .12 : Math.sin(tempo * .45) * .42; const pronta = pronto();
   if (pronta && !FERMO && !sopra && tempo > cambioVoce) { if (cambioVoce) mostraVoce((nv + 1) % VOCI[K[att]].length); cambioVoce = tempo + 3 }
-  if (!scelto && !FERMO && cambioMondo && tempo > cambioMondo && !sopra) scegli((att + 1) % 6);
+  if (!scelto && !FERMO && cambioMondo && tempo > cambioMondo && !sopra) scegli((att + 1) % K.length);
   voce.classList.toggle('su', pronta);
   const [ax, ay] = dove(att, figure[att].ancore[nv]), vw = voce.offsetWidth, vh = voce.offsetHeight, dx = ax < cx ? ax - vw - 16 : ax + 16; // verso l'esterno, per non coprire la figura
   voce.style.transform = `translate(${Math.max(limiti[0], Math.min(W - vw - 10, dx)).toFixed(1)}px,${Math.max(10, Math.min(limiti[1] - vh, ay - vh / 2)).toFixed(1)}px)`;
@@ -131,6 +131,6 @@ addEventListener('click', e => {
   scelto = true; const gia = j === nv; mostraVoce(j); cambioVoce = tempo + 5; if (gia || matchMedia('(hover:hover)').matches) location.href = voce.href; sveglia();
 });
 /* Sul telefono si passa da un mondo all'altro scorrendo di lato */
-addEventListener('touchend', e => { if (!giu) return; const t = e.changedTouches[0], dx = t.clientX - giu[0]; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(t.clientY - giu[1]) * 1.5) scegli((att + (dx < 0 ? 1 : 5)) % 6, true) }, { passive: true });
+addEventListener('touchend', e => { if (!giu) return; const t = e.changedTouches[0], dx = t.clientX - giu[0]; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(t.clientY - giu[1]) * 1.5) scegli((att + (dx < 0 ? 1 : K.length - 1)) % K.length, true) }, { passive: true });
 document.addEventListener('visibilitychange', () => { prima = performance.now(); sveglia() }); addEventListener('pageshow', sveglia); addEventListener('resize', misura); document.fonts.ready.then(misura);
 misura(); scegli(0);
