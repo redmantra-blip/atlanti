@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Pagina non trovata | Punto per punto</title>
+<script>
+var n={storia:'Storia',dinosauri:'Dinosauri',invenzioni:'Invenzioni',corpo:'Corpo',corpoumano:'Corpo',fumetti:'Fumetti',starwars:'StarWars',atlanti:''},c=location.pathname.split('/').filter(Boolean),k=(c[0]||'').toLowerCase().replace(/%20|[^a-z]/g,'');
+if(k in n&&(c.length===1||/^index\.html?$/i.test(c[1]))&&c[0]!==n[k])location.replace('/'+(n[k]?n[k]+'/':'')+location.hash)
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:.6em;padding:24px;background:#1c5a45;color:#f6efdf;font:500 1.15rem/1.4 system-ui,sans-serif}h1{margin:0;font-size:2rem}p{margin:0}a{color:inherit}</style></head>
+<body><h1>Questa pagina non c’è</h1><p><a href="/">Vai alla prima pagina di Punto per punto</a></p></body></html>
