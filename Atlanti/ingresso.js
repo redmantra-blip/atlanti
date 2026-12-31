@@ -69,8 +69,8 @@ function misura() {
   W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); tela.width = W * dpr; tela.height = H * dpr;
   const alto = W <= H, lista = $('nav').getBoundingClientRect(), titolo = $('header').getBoundingClientRect();
   // riquadro della figura: a destra dell'elenco, oppure sopra se la finestra è alta
-  const r = alto ? [W * .05, titolo.bottom + 14, W * .95, Math.max(titolo.bottom + 120, lista.top - 14)] : [W * .43, H * .07, W * .97, H * .93];
-  limiti = alto ? [10, r[3] + 6] : [W * .36, H - 10];
+  const r = alto ? [W * .05, titolo.bottom + 14, W * .95, Math.max(titolo.bottom + 120, lista.top - 14)] : [Math.max(W * .43, lista.right + 24), H * .07, W * .97, H * .93];
+  limiti = alto ? [10, r[3] + 6] : [lista.right + 12, H - 10];
   cx = (r[0] + r[2]) / 2; cy = (r[1] + r[3]) / 2; const w = r[2] - r[0], h = r[3] - r[1];
   // stessa importanza per tutte: stessa area, finché ci sta nel riquadro
   const area = Math.min(w * h * .56, Math.min(w, h) ** 2 * .95);

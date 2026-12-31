@@ -18,7 +18,7 @@ button{background:none;border:0;cursor:pointer;touch-action:manipulation}
 
 /* testata */
 .testata{position:fixed;inset:0 0 auto;z-index:20;height:60px;padding:0 var(--bordo);display:flex;align-items:center;gap:28px;background:linear-gradient(var(--fondo) 55%,transparent)}
-.marchio{font-weight:720;font-stretch:112%;text-decoration:none;white-space:nowrap}
+.marchio{display:inline-flex;align-items:center;gap:.5em;min-height:40px;padding:0 1.1em 0 .9em;border:2px solid currentColor;border-radius:99px;font-weight:680;text-decoration:none;white-space:nowrap;transition:opacity .2s}.marchio:hover{opacity:.75}
 .testata nav{display:flex;gap:4px;margin-left:auto}
 .testata nav a{text-decoration:none;color:var(--osso2);font-size:15px;padding:9px 12px;border-radius:6px;transition:color .2s}
 .testata nav a:hover{color:var(--osso)}
