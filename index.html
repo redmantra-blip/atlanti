@@ -1,4 +1,59 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Punto per punto</title><meta http-equiv="refresh" content="0; url=Atlanti/index.html"><style>body{background:#111;color:#eee;font:16px sans-serif;padding:2rem}a{color:inherit}</style></head>
-<body><p><a href="Atlanti/index.html">Apri gli atlanti</a></p></body></html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Punto per punto: sei atlanti da esplorare</title>
+<meta name="description" content="Punto per punto, sei atlanti interattivi: dinosauri, storia, invenzioni, corpo umano, fumetti Marvel e DC, Star Wars. Un punto per ogni voce.">
+<meta name="theme-color" content="#1c5a45">
+<link rel="canonical" href="https://www.puntoperpunto.net/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1211'/%3E%3Ccircle cx='10' cy='20' r='4' fill='%23dd4b32'/%3E%3Ccircle cx='18' cy='12' r='4' fill='%23bf9320'/%3E%3Ccircle cx='24' cy='21' r='3' fill='%23ece6d9'/%3E%3C/svg%3E">
+<link rel="preload" href="Atlanti/font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(Atlanti/font/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--uscita:cubic-bezier(.16,1,.3,1);--bordo:clamp(18px,3.4vw,56px)}
+*{box-sizing:border-box;margin:0}
+/* ogni atlante ha il suo mondo: fondo e inchiostro */
+html{background:#1c5a45}
+body{--fondo:#1c5a45;--ink:#f6efdf;min-height:100vh;min-height:100svh;background:var(--fondo);color:var(--ink);font:400 16px/1.45 Archivo,system-ui,sans-serif;transition:background-color .9s var(--uscita),color .5s;overflow-x:hidden}
+body[data-k=storia]{--fondo:#9f3820}body[data-k=invenzioni]{--fondo:#e3ac1f;--ink:#17130a}body[data-k=corpo]{--fondo:#e79bb0;--ink:#2a0b16}body[data-k=fumetti]{--fondo:#2346c2}body[data-k=starwars]{--fondo:#0c0e14}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100vh;min-height:100svh;padding:var(--bordo);display:flex;flex-direction:column;justify-content:space-between;gap:24px;pointer-events:none}
+h1{font-size:clamp(1.55rem,2.3vw,2.3rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+header p{margin-top:.45em;font-size:clamp(1.05rem,1.35vw,1.35rem);line-height:1.3;font-weight:500;max-width:27ch;text-wrap:balance}
+nav{pointer-events:auto;width:fit-content;max-width:100%}
+nav a{display:flex;align-items:baseline;gap:.22em;width:fit-content;color:inherit;text-decoration:none;font-size:clamp(2rem,min(5vw,9.6vh),6rem);line-height:1.02;letter-spacing:-.03em;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+nav b{font-weight:480;font-stretch:66%;opacity:.72;transition:font-stretch .7s var(--uscita),font-weight .7s var(--uscita),opacity .3s}
+nav small{font-size:clamp(1rem,1.25vw,1.3rem);letter-spacing:0;font-weight:560;opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .6s var(--uscita)}
+nav a.su b{font-stretch:112%;font-weight:800;opacity:1}nav a.su small{opacity:1;transform:none}
+nav a:focus-visible,#voce:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+#voce{position:fixed;left:0;top:0;z-index:2;display:block;max-width:min(300px,62vw);padding:9px 14px 10px;border-radius:12px;background:var(--ink);color:var(--fondo);text-decoration:none;line-height:1.25;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s,background-color .5s}
+#voce.su{opacity:1;visibility:visible}
+#voce strong{display:block;font-weight:700;font-size:1.05rem}#voce span{font-size:.92rem;font-weight:500}
+@media(max-aspect-ratio:1/1){
+ nav a{font-size:clamp(1.9rem,min(10vw,6vh),5rem)}nav b{font-stretch:75%}nav a.su b{font-stretch:100%}
+ header p{max-width:none}
+}
+@media(max-height:430px){main{gap:10px;padding-block:14px}header p{margin-top:.2em;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-k="dinosauri">
+<canvas id="tela" aria-hidden="true"></canvas>
+<main>
+  <header><h1>Punto per punto</h1><p>Sei mondi, 39.879 punti: uno per ogni cosa da scoprire</p></header>
+  <nav aria-label="Atlanti">
+    <a class="su" href="Dinosauri/" data-k="dinosauri"><b>Dinosauri</b><small>1.468 generi</small></a>
+    <a href="Storia/" data-k="storia"><b>Storia</b><small>11.782 eventi</small></a>
+    <a href="Invenzioni/" data-k="invenzioni"><b>Invenzioni</b><small>1.308 idee</small></a>
+    <a href="Corpo/" data-k="corpo"><b>Corpo umano</b><small>918 parti</small></a>
+    <a href="Fumetti/" data-k="fumetti"><b>Fumetti</b><small>14.183 personaggi</small></a>
+    <a href="StarWars/" data-k="starwars"><b>Star Wars</b><small>10.220 voci</small></a>
+  </nav>
+</main>
+<a id="voce" href="Dinosauri/"><strong></strong><span></span></a>
+<script src="Atlanti/forme.js"></script>
+<script src="Atlanti/voci.js"></script>
+<script src="Atlanti/ingresso.js"></script>
+</body>
+</html>
