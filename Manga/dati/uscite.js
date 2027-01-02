@@ -1,4 +1,4 @@
-window.USCITE_DEL='2026-12-31';window.EDITORI=["Canicola Edizioni","Dokusho Edizioni","Dynit","Flashbook","J-Pop","Jundo","Magic Press","Mangasenpai","Nippon Shock Edizioni","Planet Manga","RBA","Rebelle Edizioni","Sensei","Sprea","Star Comics"];window.USCITE=[
+window.USCITE_DEL='2027-01-02';window.EDITORI=["Canicola Edizioni","Dokusho Edizioni","Dynit","Flashbook","J-Pop","Jundo","Magic Press","Mangasenpai","Nippon Shock Edizioni","Planet Manga","RBA","Rebelle Edizioni","Sensei","Sprea","Star Comics"];window.USCITE=[
 {"k":"m651517","d":"2027-01-07","t":"Asura's Verdict 1 - Instant Variant","e":9,"u":"https://mycomics.it/shop/asuras-verdict-1-instant-variant-panini-comics-italiano","s":"Q132862540","q":"Q132862540","n":1,"v":1,"p":"9,90"},
 {"k":"m651513","d":"2027-01-07","t":"Atelier of Witch Hat 1","e":9,"u":"https://mycomics.it/shop/atelier-of-witch-hat-1-instant-christmas-pack-2026-panini-comics-italiano","s":"Q56346242","q":"Q56346242","n":1,"p":"12,00"},
 {"k":"m651515","d":"2027-01-07","t":"Jujutsu Kaisen - Sorcery Fight Modulo 1 - Instant Variant","e":9,"u":"https://mycomics.it/shop/jujutsu-kaisen-sorcery-fight-modulo-1-instant-variant-panini-comics-italiano","s":"Q136205200","q":"Q136205200","n":1,"v":1,"p":"9,90"},
@@ -383,4 +383,3 @@ window.USCITE_DEL='2026-12-31';window.EDITORI=["Canicola Edizioni","Dokusho Ediz
 {"k":"m590072","d":"2027-05-29","t":"Mondo Manganime 59","e":10,"u":"https://mycomics.it/shop/mondo-manganime-vol-59-le-situazioni-di-lui-lei-rba-italiano","s":"mondo manganime","n":59,"p":"10,99"},
 {"k":"m590074","d":"2027-06-05","t":"Mondo Manganime 60","e":10,"u":"https://mycomics.it/shop/mondo-manganime-vol-60-il-gruppo-del-24-rba-italiano","s":"mondo manganime","n":60,"p":"10,99"}
 ];
-
